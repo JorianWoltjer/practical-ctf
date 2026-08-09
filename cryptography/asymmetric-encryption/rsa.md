@@ -64,7 +64,7 @@ RSA is a mathematical cryptosystem that doesn't support strings straight away. T
 
 ## [RsaCtfTool](https://github.com/RsaCtfTool/RsaCtfTool)
 
-RsaCtfTool has a lot of attacks built-in for common challenges. See [test.sh](https://github.com/RsaCtfTool/RsaCtfTool/blob/master/test.sh) and the `test()` functions in the [attacks](https://github.com/RsaCtfTool/RsaCtfTool/tree/master/attacks) on their GitHub for lots of examples of what inputs an attack needs
+RsaCtfTool has a lot of attacks built-in for common challenges. See [test_attacks.py](https://github.com/RsaCtfTool/RsaCtfTool/blob/7c98848f1945de3e67a420871e8672f5ad9aa5d5/tests/test_attacks.py) and the `test()` functions in the [examples](https://github.com/RsaCtfTool/RsaCtfTool/tree/7c98848f1945de3e67a420871e8672f5ad9aa5d5/examples) on their GitHub for lots of examples of what inputs an attack needs.
 
 ### Common options
 
@@ -77,7 +77,7 @@ RsaCtfTool has a lot of attacks built-in for common challenges. See [test.sh](ht
 
 ## Attacks
 
-A collection of how to exploit attacks on specific RSA cases
+A collection of how to exploit attacks on specific RSA cases.
 
 ### Private key from Public key
 

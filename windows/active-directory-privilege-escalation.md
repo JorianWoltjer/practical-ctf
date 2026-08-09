@@ -79,7 +79,7 @@ On the right are a few buttons, and to upload data for it to analyze choose![](<
 
 Fetching the data from AD is done with an "ingestor". The official one is [SharpHound](https://github.com/BloodHoundAD/SharpHound) which you run as a domain-joined user to enumerate everything they can access:
 
-{% embed url="https://bloodhound.readthedocs.io/en/latest/data-collection/sharphound.html#basic-usage" %}
+{% embed url="https://bloodhound.specterops.io/collect-data/ce-collection/sharphound#basic-usage" %}
 Official data collector for BloodHound as a Windows binary ran as the compromised user
 {% endembed %}
 
@@ -102,12 +102,6 @@ containers.json  gpos.json     ous.json
 However you generated the JSON files, you should now open up the BloodHound UI. In the [File Ingest](http://localhost:8080/ui/administration/file-ingest) page, you can press **Upload Files** and drag in collected data from [#ingesting-data](active-directory-privilege-escalation.md#ingesting-data "mention").
 
 &#x20;Then visit the main page to explore the data by searching for specific nodes (usernames, computers, etc.), pathfinding (find escalation paths from A to B), and running Cypher queries. The last can be complex to write yourself, but is the most powerful. There are some useful common queries in the ![](<../.gitbook/assets/image (10).png>) menu to find useful "shortest paths", users that can be attacked by [#kerberoasting](lateral-movement.md#kerberoasting "mention") or [#asreproasting](lateral-movement.md#asreproasting "mention"), and much more.
-
-### Usage
-
-Check out the following awesome post that shows the basic usage of BloodHound CE:
-
-{% embed url="https://www.incendium.rocks/new-bloodhound-ce#31401b0515554132bca264706d554080" %}
 
 ## Abusing Permissions
 

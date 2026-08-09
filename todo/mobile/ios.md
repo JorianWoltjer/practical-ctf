@@ -14,7 +14,7 @@ iOS apps are not as easily reverse-engineered as most Android apps, because they
 
 To reverse engineer this binary, it is basically the same procedure as reversing any other ELF binary for example. You can use a decompiler to get some insight into the code structure, and what functions are called.&#x20;
 
-There is a lot of source code from built-in Apple functions, so **searching for function names** is often a good idea to understand what it is doing, instead of guessing or reversing by hand. For example, the `CCCrypt()` function has the following arguments ([source](https://opensource.apple.com/source/CommonCrypto/CommonCrypto-36064/CommonCrypto/CommonCryptor.h)):
+There is a lot of source code from built-in Apple functions, so **searching for function names** is often a good idea to understand what it is doing, instead of guessing or reversing by hand. For example, the `CCCrypt()` function has the following arguments ([source](https://github.com/apple-oss-distributions/CommonCrypto/blob/a0ac082c490b65585ade764511acfdbf1d97bc5e/include/CommonCryptor.h#L620)):
 
 ```c
 CCCryptorStatus CCCrypt(
@@ -79,6 +79,6 @@ $ plistutil -i app.plist
 
 For another more practical guide and example, see this article:
 
-{% embed url="https://github.com/OWASP/owasp-mastg/blob/master/Document/0x06c-Reverse-Engineering-and-Tampering.md" %}
+{% embed url="https://github.com/OWASP/mastg/blob/372343b4af97cffb8ffe98f59c00006b539e6eb1/Document/0x06c-Reverse-Engineering-and-Tampering.md" %}
 A walkthrough of various tasks in iOS reverse engineering
 {% endembed %}

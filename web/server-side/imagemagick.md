@@ -9,7 +9,7 @@ description: >-
 ## Known Vulnerabilities
 
 * `convert -version` to check version
-* [Release Archive](https://imagemagick.org/archive/releases/) for testing
+* [Release Archive](https://download.imagemagick.org/archive/releases/?C=N;O=D) for testing
 
 ### Command Injection - CVE-2016–3714 (< 6.9.3-10 = May 2016)
 
@@ -71,7 +71,7 @@ uid=1001(user) gid=1001(user) groups=1001(user)
 
 ### `profile` File Read - CVE-2022-44268 (< 7.1.0-50 = Oct 2022)
 
-[This writeup](https://www.metabaseq.com/imagemagick-zero-days/) explains a vulnerability in ImageMagick that allowed an input file to contain malicious **metadata** including a **filename**, and the output file would **contain the content** of that file on the remote server. Exploiting it is very simple:
+[This writeup](https://web.archive.org/web/20240703005437/https://www.metabaseq.com/imagemagick-zero-days/) explains a vulnerability in ImageMagick that allowed an input file to contain malicious **metadata** including a **filename**, and the output file would **contain the content** of that file on the remote server. Exploiting it is very simple:
 
 1.  **Create the file**: Take any PNG file, and add a `profile` `tEXt` chunk to it with a filename that is the file you wish to read:<br>
 

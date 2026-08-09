@@ -103,7 +103,7 @@ Some resources like ones without any special response headers, may be cached wit
 
 It will always be revalidated, which takes time. If for any reason you need to request to be instantaneous, such as in a Race Condition, bfcache can help out. The following writeup explains this idea:
 
-{% embed url="https://blog.vitorfalcao.com/posts/intigriti-0525-writeup/#taming-the-bfcache" %}
+{% embed url="https://vitorfalcao.com/posts/intigriti-0525-writeup/#taming-the-bfcache" %}
 Caching a slow `fetch()` request with bfcache falling back on disk cache
 {% endembed %}
 

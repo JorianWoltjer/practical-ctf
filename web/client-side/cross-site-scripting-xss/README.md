@@ -970,7 +970,7 @@ All versions <= 2.5.2 or <= 3.1.2 are vulnerable by default, here's the payload 
 [**< 2.2.3** - TheGrandPew](https://twitter.com/TheGrandPew/status/1336901666285604866)\
 [**< 2.2.2** - Daniel Santos](https://vovohelo.medium.com/from-svg-and-back-yet-another-mutation-xss-via-namespace-confusion-for-dompurify-2-2-2-bypass-5d9ae8b1878f)\
 [**< 2.1** - Gareth Heyes](https://portswigger.net/research/bypassing-dompurify-again-with-mutation-xss)\
-[**< 2.0.17** - Michał Bentkowski](https://research.securitum.com/mutation-xss-via-mathml-mutation-dompurify-2-0-17-bypass/)
+[**< 2.0.17** - Michał Bentkowski](https://www.securitum.com/mutation-xss-via-mathml-mutation-dompurify-2-0-17-bypass.html)
 {% endhint %}
 
 For the latest news and configuration-dependent bypasses, check out the changelog:

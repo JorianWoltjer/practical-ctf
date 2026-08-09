@@ -8,9 +8,9 @@ description: >-
 
 ## Description
 
-The Redis [Documentation](https://redis.io/docs/about/) is a great way to learn about its features. It is a TCP server commonly bound to port 6379, using an **ASCII protocol**, with no binary data (see [Protocol](https://redis.io/docs/reference/protocol-spec/)). By sending commands, you can _authenticate_, _write_, and _read_ data at specific _keys_.&#x20;
+The Redis [Documentation](https://redis.io/docs/latest/develop/) is a great way to learn about its features. It is a TCP server commonly bound to port 6379, using an **ASCII protocol**, with no binary data (see [Protocol](https://redis.io/docs/latest/develop/reference/protocol-spec/)). By sending commands, you can _authenticate_, _write_, and _read_ data at specific _keys_.&#x20;
 
-Many more advanced features exist, see [Commands](https://redis.io/commands/) for all of them. Most are for managing big clusters of servers and maintenance tasks, but some are useful for dealing with all the different [data types](https://redis.io/docs/data-types/). The following are a few examples where you could often see Redis:
+Many more advanced features exist, see [Commands](https://redis.io/docs/latest/commands/) for all of them. Most are for managing big clusters of servers and maintenance tasks, but some are useful for dealing with all the different [data types](https://redis.io/docs/latest/develop/data-types/). The following are a few examples where you could often see Redis:
 
 * **Caching** content for URLs or identifiers temporarily to reduce the load on a server
 * Storing **sessions** of logged-in users with their associated data

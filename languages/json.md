@@ -254,7 +254,7 @@ Some practical examples of using `jq` to parse and filter JSON
 
 #### Server List Ping
 
-The [Minecraft Server List Ping](https://wiki.vg/Server_List_Ping) protocol returns JSON in the following format:
+The [Minecraft Server List Ping](https://minecraft.wiki/w/Java_Edition_protocol/Server_List_Ping) protocol returns JSON in the following format:
 
 ```json
 {

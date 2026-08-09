@@ -446,7 +446,7 @@ It only restricts what attributes are set on the cookies, not how they are used 
 
 One thing that shouldn't be possible is _overwriting_ this cookie from a subdomain with Cookie Tossing. This is because the `Domain=` attribute cannot be globally set to `.example.com`, it must be set to the current host. However, this is only true for `__Host-` prefixed cookies. You can imagine that if we are able to confuse the backend cookie parser into reading a regular cookie that we can set, as a cookie with the special prefix, it would bypass this restriction.
 
-In PHP, for example, there was a vulnerability ([GHSA-wpj3-hf5j-x4v4](ttps://github.com/php/php-src/security/advisories/GHSA-wpj3-hf5j-x4v4)) where certain characters would be replaced with underscores (`_`). By placing these characters in a "regular" cookie, it could be parsed as a host-prefixed cookie by the server.\
+In PHP, for example, there was a vulnerability ([GHSA-wpj3-hf5j-x4v4](https://github.com/php/php-src/security/advisories/GHSA-wpj3-hf5j-x4v4)) where certain characters would be replaced with underscores (`_`). By placing these characters in a "regular" cookie, it could be parsed as a host-prefixed cookie by the server.\
 There are also tricks possible with _nameless_ cookies, such as previously in Werkzeug ([GHSA-px8h-6qxv-m22q](https://github.com/advisories/GHSA-px8h-6qxv-m22q)).
 
 #### Self-XSS exploitation using Path

@@ -244,15 +244,15 @@ tshark -r capture.pcap -Y 'usb.capdata && usb.data_len == 8' -T fields -e usb.ca
 ```
 {% endcode %}
 
-Then you have the data in `keystrokes.txt`, and you can use a tool like [ctf-usb-keyboard-parser](https://github.com/carlospolop-forks/ctf-usb-keyboard-parser) to decode the keystrokes to text.
+Then you have the data in `keystrokes.txt`, and you can use a tool like [ctf-usb-keyboard-parser](https://github.com/TeamRocketIst/ctf-usb-keyboard-parser) to decode the keystrokes to text.
 
-<pre class="language-shellscript"><code class="lang-shellscript"><strong>$ git clone https://github.com/carlospolop-forks/ctf-usb-keyboard-parser.git
+<pre class="language-shellscript"><code class="lang-shellscript"><strong>$ git clone https://github.com/TeamRocketIst/ctf-usb-keyboard-parser
 </strong><strong>$ ./ctf-usb-keyboard-parser/usbkeyboard.py keystrokes.txt
-</strong>Hekk⌫⌫llo, world!
+</strong>Hello, world!
 </code></pre>
 
 {% hint style="info" %}
-**Note**: In the @carlospolop fork of this script backspaces are shown as `⌫`, but in the original, they actually remove the previous character. It might be useful to see the data that was removed with backspace so I suggest using the @carlospolop fork as linked above
+**Note**: This script causes backspaces to actually remove the previous character. To view all data, patch the script to make backspaces visible.
 {% endhint %}
 
 ### Modbus

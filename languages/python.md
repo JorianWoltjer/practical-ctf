@@ -551,7 +551,7 @@ Normally, you would read the name here via `{user.name}`. But using `user.__init
 
 Another technique only involving _attribute access_ is **loading a ctypes module**. Strangely enough, a `__getitem__` method in the `ctypes` module loads the key we give it from the filesystem as a Shared Object (see [#usdld\_preload-and-usdld\_library\_path](../linux/linux-privilege-escalation/command-exploitation.md#usdld_preload-and-usdld_library_path "mention") for creating one). This allows arbitrary code execution if you can write such a valid ELF file anywhere on the target system, the file extension _doesn't matter_.
 
-{% embed url="https://blog.rawpayload.com/blog/trx-ctf-2026-pixel-vault-writeup#turning-format-traversal-into-rce" %}
+{% embed url="https://github.com/TheRomanXpl0it/TRX-CTF-2026/tree/main/web/pixel-vault/writeup" %}
 Writeup involving format string to RCE using ctypes module loading + image/ELF polyglot
 {% endembed %}
 

@@ -107,7 +107,7 @@ For different types of content that we want to leak, there are different selecto
 
 To leak **raw text** on the page instead of attributes, some more complex techniques are necessary. Firstly, "raw text" is just the content in between tags, like `<p>This is raw text</p>`. You can make even `<script>` tags in the body behave like text by giving them a `display: block` property. To leak such strings, you can abuse custom fonts to give certain characters a unique height, and then detect the presence of scroll bars to find which characters are shown. See this writeup to see how it is done:
 
-{% embed url="https://research.securitum.com/stealing-data-in-great-style-how-to-use-css-to-attack-web-application/" %}
+{% embed url="https://web.archive.org/web/20240222174432/https://research.securitum.com/stealing-data-in-great-style-how-to-use-css-to-attack-web-application/" %}
 Leaking raw text nodes with CSS
 {% endembed %}
 
