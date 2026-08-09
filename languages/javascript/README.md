@@ -573,7 +573,7 @@ There exists a tool `sourcemapper` that can take a URL and extract all the sourc
 Extract source files from `.map` URLs into an output directory
 {% endembed %}
 
-<pre class="language-shell-session"><code class="lang-shell-session"><strong>$ sourcemapper -url https://parcel-greet.netlify.app/index.7808df6e.js.map -output example
+<pre class="language-shellscript"><code class="lang-shellscript"><strong>$ sourcemapper -url https://parcel-greet.netlify.app/index.7808df6e.js.map -output example
 </strong>[+] Retrieving Sourcemap from https://parcel-greet.netlify.app/index.7808df6e.js.map.
 [+] Read 646 bytes, parsing JSON.
 [+] Retrieved Sourcemap with version 3, containing 1 entries.

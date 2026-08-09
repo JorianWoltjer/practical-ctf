@@ -40,7 +40,7 @@ Quickly view lots of well-known CRC of different sizes based on your input
 
 Download and extract the source code, then run `make`. If you run into the following error, do as it says and change the `BMP_BIT` and `BMP_SUB` values inside `config.h`:
 
-<pre class="language-shell-session"><code class="lang-shell-session"><strong>$ make
+<pre class="language-shellscript"><code class="lang-shellscript"><strong>$ make
 </strong>gcc -O3 -Wall -ansi -fomit-frame-pointer -DPRESETS -DBMPTST -o bmptst bmpbit.c
 ( ./bmptst &#x26;&#x26; touch bmptst ) || ( rm bmptst bmptst.exe &#x26;&#x26; false )
 reveng: configuration fault.  Update config.h with these definitions and recompile:
@@ -79,7 +79,7 @@ Given a word length (often 8, 16 or 32), this tool can find the parameters of a 
 
 It looks like the last 4 bytes of each row are pretty random. To crack the exact algorithm used, we simply provide them to `reveng` as hex strings and the 32-bit length we guessed52 45 43 00  02 00 00 00  04 00 00 00  05 00 00 00  D9 D1 49 38  REC...............I8
 
-<pre class="language-shell-session" data-overflow="wrap"><code class="lang-shell-session"><strong>$ reveng -w32 -s \
+<pre class="language-shellscript" data-overflow="wrap"><code class="lang-shellscript"><strong>$ reveng -w32 -s \
 </strong><strong>  "52 45 43 00  02 00 00 00  04 00 00 00  05 00 00 00  D9 D1 49 38" \
 </strong><strong>  "52 45 43 00  02 00 00 00  06 00 00 00  07 00 00 00  2F 1E 65 D0" \
 </strong><strong>  "52 45 43 00  02 00 00 00  08 00 00 00  09 00 00 00  2E 7B 30 25" \
@@ -90,7 +90,7 @@ width=32  poly=0x04c11db7  init=0xffffffff  refin=true  refout=true  xorout=0xff
 
 It found all parameters, and the preset name "CRC-32/ISO-HDLC". This is a well-known variant. Next, we can predict the CRC for any sequence of data by specifying a preset:
 
-<pre class="language-shell-session"><code class="lang-shell-session"><strong>$ reveng -m "CRC-32/ISO-HDLC" -c \
+<pre class="language-shellscript"><code class="lang-shellscript"><strong>$ reveng -m "CRC-32/ISO-HDLC" -c \
 </strong><strong>  "52 45 43 00  02 00 00 00  04 00 00 00  05 00 00 00"
 </strong>
 d9d14938
@@ -98,7 +98,7 @@ d9d14938
 
 This correctly computes the hash for the first string! If the tool did not find a named preset, you can still give it the raw parameters to achieve the same result:
 
-<pre class="language-shell-session"><code class="lang-shell-session">$ reveng -w $WIDTH -p $POLY -i $INIT -x $XOROUT -c $INPUT_DATA
+<pre class="language-shellscript"><code class="lang-shellscript">$ reveng -w $WIDTH -p $POLY -i $INIT -x $XOROUT -c $INPUT_DATA
 # # See -b, -B, -l, and -L for refin/refout values
 <strong>$ reveng -w32 -p 0x04C11DB7 -i 0xFFFFFFFF -l -x 0xFFFFFFFF -c \
 </strong><strong>  "52 45 43 00  02 00 00 00  04 00 00 00  05 00 00 00"
@@ -113,7 +113,7 @@ d9d14938
 Sometimes when data tries to be hidden inside another file, it is just pasted right into the host file. Meaning that the bytes of the secret file are just somewhere in the other file. Using [binwalk](https://github.com/ReFirmLabs/binwalk) you can check for known file signatures in a file to see if it embeds something. \
 Using the following command you can also recursively extract all of these into a `.extracted` folder:
 
-<pre class="language-shell-session"><code class="lang-shell-session"><strong>$ binwalk -eM file.bin
+<pre class="language-shellscript"><code class="lang-shellscript"><strong>$ binwalk -eM file.bin
 </strong>DECIMAL       HEXADECIMAL     DESCRIPTION
 --------------------------------------------------------------------------------
 0             0x0             TRX firmware header, little endian, image size: 37883904 bytes, CRC32: 0x95C5DF32, flags: 0x1, version: 1, header size: 28 bytes, loader offset: 0x1C, linux kernel offset: 0x0, rootfs offset: 0x0
@@ -135,7 +135,7 @@ A common false positive with PNGs is `Zlib compressed data`. This is because PNG
 You can also use binwalk to understand an unknown file better, by looking at the **entropy** for example. Entropy is how random a certain sequence of bytes is. Simple ASCII text is pretty predictable and stays within about the same range, so the entropy would be low. But for completely random/encrypted bytes the entropy should be really high, close to 1. You can get a graph of the entropy of the file using the `-E` flag:
 
 ```shell-session
-$ binwalk -E file.bin
+binwalk -E file.bin
 ```
 
 <figure><img src="../.gitbook/assets/image (42).png" alt=""><figcaption><p>An example of a firmware image showing various amounts of entropy (<a href="https://allabouttesting.org/short-tutorial-firmware-analysis-tool-binwalk/">source</a>)</p></figcaption></figure>
@@ -148,7 +148,7 @@ Image files like PNG can have a lot of hidden info. It's a relatively complex fi
 
 A quick check you can do to see if it is a completely valid PNG file is using [pngcheck](http://www.libpng.org/pub/png/apps/pngcheck.html):
 
-<pre class="language-shell-session"><code class="lang-shell-session"><strong>$ pngcheck -h
+<pre class="language-shellscript"><code class="lang-shellscript"><strong>$ pngcheck -h
 </strong>Test PNG, JNG or MNG image files for corruption, and print size/type info.
 
 Usage:  pngcheck [-7cfpqtv] file.{png|jng|mng} [file2.{png|jng|mng} [...]]
@@ -180,7 +180,7 @@ You might find some applications where you are allowed to upload files and find 
 
 While you might be able to include **metadata** with tools like `exiftool`, these might be stripped by the server upon saving your file:
 
-<pre class="language-shell-session"><code class="lang-shell-session"><strong>$ exiftool -Comment='&#x3C;svg/onload=alert()>' example.png
+<pre class="language-shellscript"><code class="lang-shellscript"><strong>$ exiftool -Comment='&#x3C;svg/onload=alert()>' example.png
 </strong>    1 image files updated
 <strong>$ hd example.png
 </strong>00000000  89 50 4e 47 0d 0a 1a 0a  00 00 00 0d 49 48 44 52  |.PNG........IHDR|
@@ -193,7 +193,7 @@ While you might be able to include **metadata** with tools like `exiftool`, thes
 
 Another trick is simply appending data to the end of the file. This would not pass as a valid PNG anymore, but could survive on the server:
 
-<pre class="language-shell-session"><code class="lang-shell-session"><strong>$ echo '&#x3C;svg/onload=alert()>' >> example.png
+<pre class="language-shellscript"><code class="lang-shellscript"><strong>$ echo '&#x3C;svg/onload=alert()>' >> example.png
 </strong>
 <strong>$ hd example.png
 </strong>...

@@ -28,7 +28,7 @@ VBA Macros are often used for malware as they provide an easy way to execute cod
 You can get the source code of a macro-enabled document using the following command:
 
 ```shell-session
-$ olevba document.docm
+olevba document.docm
 ```
 
 This will output a few different things. It will show the VBA code of all the macro files inside, and an analysis of suspicious strings and things like `AutoExec` that can activate macros when you open the document. This source code is what you'll most likely want to be looking at, but often it is very obfuscated as malware detection is getting better and better.&#x20;
@@ -38,8 +38,8 @@ This will output a few different things. It will show the VBA code of all the ma
 The `--reveal` option can decode a few encodings to make the code more readable in some cases:
 
 ```shell-session
-$ olevba invitation.docm --reveal > reveal.txt  # Decode using olevba
-$ sed -i -E "s/b'([^'\\\\]*(\\\\.[^'\\\\]*)*)'/\1/g" reveal.txt  # Replace b'' strings in output
+olevba invitation.docm --reveal > reveal.txt  # Decode using olevba
+sed -i -E "s/b'([^'\\\\]*(\\\\.[^'\\\\]*)*)'/\1/g" reveal.txt  # Replace b'' strings in output
 ```
 
 For the rest, it's mostly a process of putting the code in a file, and analyzing it by hand with a nice code editor

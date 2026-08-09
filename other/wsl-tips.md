@@ -39,7 +39,7 @@ This is impossible to know without asking the developer's intentions, which is w
 Now that you know _why_ port forwarding is sometimes necessary, we need to know _how_ we do that. Luckily, Windows comes with a tool built-in that allows you to forward ports to a certain IP address. \
 To find your current WSL IP address, the simplest way is to just go into WSL, and run the following command:
 
-<pre class="language-shell-session"><code class="lang-shell-session"><strong>$ hostname -I
+<pre class="language-shellscript"><code class="lang-shellscript"><strong>$ hostname -I
 </strong>172.17.85.175
 </code></pre>
 
@@ -91,7 +91,7 @@ A Python CLI tool that has short commands to forward WSL ports
 
 To simply add a port with this tool, you can use the following command from **within WSL**:
 
-<pre class="language-shell-session"><code class="lang-shell-session"><strong>$ pfw 1337
+<pre class="language-shellscript"><code class="lang-shellscript"><strong>$ pfw 1337
 </strong>[~] Forwarding port 1337 to 172.17.84.206...
 [~] Starting administrator prompt...
 
@@ -104,7 +104,7 @@ Address         Port        Address         Port
 
 You can also `clear` the ports, `remove`, and `list` them. A final very useful command is the `update` command:
 
-<pre class="language-shell-session"><code class="lang-shell-session"><strong>$ pfw update
+<pre class="language-shellscript"><code class="lang-shellscript"><strong>$ pfw update
 </strong>[~] Finding forwarded ports...
 Listen on ipv4:             Connect to ipv4:
 
@@ -144,7 +144,7 @@ From the WSL command line, you can easily access all your normal drives using th
 
 If you don't want to retype and convert these paths yourself, you can also use the built-in `wslpath` tool to convert Windows paths to WSL paths like this (make sure to use the `'` quotes make sure spaces and backslashes aren't a problem):
 
-<pre class="language-shell-session"><code class="lang-shell-session"><strong>$ wslpath 'C:\Windows\System32'
+<pre class="language-shellscript"><code class="lang-shellscript"><strong>$ wslpath 'C:\Windows\System32'
 </strong>/mnt/c/Windows/System32
 </code></pre>
 
@@ -173,7 +173,7 @@ In the `\\wsl.localhost\` folder you will find all your WSL installations. There
 
 You can also convert these paths from WSL to Windows with the `wslpath` tool, this time using the `-w` argument to specify you want to receive a Windows path:
 
-<pre class="language-shell-session"><code class="lang-shell-session"><strong>$ wslpath -w '/usr/bin'
+<pre class="language-shellscript"><code class="lang-shellscript"><strong>$ wslpath -w '/usr/bin'
 </strong>\\wsl.localhost\Ubuntu-20.04\usr\bin
 </code></pre>
 
@@ -272,7 +272,7 @@ Here is a trick I found that I've ~~never~~ used but is still interesting.&#x20;
 
 If you ever find yourself on a target machine in a WSL environment, you can easily escape it by using the `/mnt` directory that points to the real drives with Windows programs. You can even run Windows `.exe` programs from within WSL, such as `powershell.exe`!
 
-<pre class="language-shell-session"><code class="lang-shell-session"><strong>$ powershell.exe
+<pre class="language-shellscript"><code class="lang-shellscript"><strong>$ powershell.exe
 </strong># # OR
 <strong>$ /mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe
 </strong>
@@ -282,7 +282,7 @@ hostname\user
 
 This first allows you to escape WSL into the normal user of the system, then it becomes a Windows game. If for any reason you want to then become the `root` user in WSL to find credentials or otherwise interesting stuff, you can use `wsl.exe -u root` from the Windows shell you got in order to execute the command as root.&#x20;
 
-<pre class="language-shell-session"><code class="lang-shell-session">$ id
+<pre class="language-shellscript"><code class="lang-shellscript">$ id
 uid=1001(user) gid=1001(user) groups=1001(user)
 <strong>$ /mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe 'wsl.exe -u root bash'
 </strong># id

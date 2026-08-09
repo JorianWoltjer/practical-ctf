@@ -11,7 +11,7 @@ description: >-
 Patching APKs works by changing the Smali code. To get this code, use [apktool](https://ibotpeaches.github.io/Apktool/) to decompile it:
 
 ```shell-session
-$ apktool d -f -r app.apk -o app/
+apktool d -f -r app.apk -o app/
 ```
 
 After that has finished, you will find a `smali/` folder in the output folder of the above command. This contains all the Smali code which is a human-readable assembly for Android. You can open this in your favorite editor to change any of the instructions or values. \
@@ -23,7 +23,7 @@ It is often difficult to make big changes to the Smali code, but you can pretty 
 
 To build this after making the changes in your `smali/` folder, go to the top directory again, and use apktool to build the APK:
 
-<pre class="language-shell-session"><code class="lang-shell-session"><strong>$ apktool b -f app/
+<pre class="language-shellscript"><code class="lang-shellscript"><strong>$ apktool b -f app/
 </strong>I: Using Apktool 2.4.0-dirty
 I: Smaling smali folder into classes.dex...
 I: Copying raw resources...
@@ -43,14 +43,14 @@ To verify the integrity of apps, they must be signed by someone before being abl
 The first thing you need to do before signing is to align the APK file. This can be done with the [zipalign](https://developer.android.com/studio/command-line/zipalign) tool:
 
 ```shell-session
-$ zipalign -f 4 app/dist/app.apk app/dist/app-aligned.apk
+zipalign -f 4 app/dist/app.apk app/dist/app-aligned.apk
 ```
 
 After which, you can actually get to the signing. For this, we can use the [apksigner](https://developer.android.com/studio/command-line/apksigner) tool made for this. It needs a few files first, like a **keystore** to read the certificate from. If you do not have a keystore key, which you likely won't if this is the first time you are signing an APK, you can create one with the following command using [keytool](https://docs.oracle.com/javase/8/docs/technotes/tools/unix/keytool.html):
 
 {% code overflow="wrap" %}
 ```shell-session
-$ keytool -genkey -noprompt -dname 'CN=, OU=, O=, L=, S=, C=' -keystore apk.keystore -alias 'apk' -keyalg RSA -storepass 'password' -keypass 'password'
+keytool -genkey -noprompt -dname 'CN=, OU=, O=, L=, S=, C=' -keystore apk.keystore -alias 'apk' -keyalg RSA -storepass 'password' -keypass 'password'
 ```
 {% endcode %}
 
@@ -61,13 +61,13 @@ This specific command will create a keystore with the following attributes (whic
 
 After this has been created, use `apksigner` command to use this keystore, and sign the aligned APK:
 
-<pre class="language-shell-session" data-overflow="wrap"><code class="lang-shell-session"><strong>$ apksigner sign -out app/dist/app-signed.apk --ks-key-alias 'apk' --ks apk.keystore --key-pass 'pass:password' --ks-pass 'pass:password' -v app/dist/app-aligned.apk
+<pre class="language-shellscript" data-overflow="wrap"><code class="lang-shellscript"><strong>$ apksigner sign -out app/dist/app-signed.apk --ks-key-alias 'apk' --ks apk.keystore --key-pass 'pass:password' --ks-pass 'pass:password' -v app/dist/app-aligned.apk
 </strong>Signed
 </code></pre>
 
 Finally, the fully signed APK should be stored in `app/dist/app-signed.apk`. You can verify this using `apksigner verify`:
 
-<pre class="language-shell-session"><code class="lang-shell-session"><strong>$ apksigner verify -v app/dist/app-signed.apk
+<pre class="language-shellscript"><code class="lang-shellscript"><strong>$ apksigner verify -v app/dist/app-signed.apk
 </strong>Verifies
 Verified using v1 scheme (JAR signing): false
 Verified using v2 scheme (APK Signature Scheme v2): false

@@ -287,7 +287,7 @@ print("Found case-insensitive:", token)
 In this case, we found the sensitive `user` and `reset_password_token` attributes by reading the code, but in a more black-box scenario where you only notice the pattern of \
 `?q[attr_predicate]=` some **guessing** is required. Tools like [`ffuf`](https://github.com/ffuf/ffuf) can fuzz for these attributes by providing the `FUZZ` keyword in the correct part of a URL:
 
-<pre class="language-shell-session" data-overflow="wrap"><code class="lang-shell-session"><strong>$ ffuf -u 'http://localhost:4567/search?q[OBJ_PROP_eq]=random6bQ1kL' -w objs.txt:OBJ -w props.txt:PROP -fs 7301
+<pre class="language-shellscript" data-overflow="wrap"><code class="lang-shellscript"><strong>$ ffuf -u 'http://localhost:4567/search?q[OBJ_PROP_eq]=random6bQ1kL' -w objs.txt:OBJ -w props.txt:PROP -fs 7301
 </strong>...
 <strong>[Status: 200, Size: 521, Words: 56, Lines: 15, Duration: 3ms]
 </strong><strong>    * OBJ: user

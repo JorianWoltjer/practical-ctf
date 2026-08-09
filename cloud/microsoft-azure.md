@@ -35,8 +35,8 @@ After this is filled in, you can connect to the storage and see a list of all th
 You might find an App ID and Tenant ID, together with either a password or a certificate. In the case of a certificate, make sure that it includes both the `CERTIFICATE` and `PRIVATE KEY` part, appended to each other ([see documentation](https://learn.microsoft.com/en-us/cli/azure/authenticate-azure-cli#sign-in-with-a-service-principal)).
 
 ```shell-session
-$ az login --service-principal --username appID --tenant tenantID --password PASSWORD
-$ az login --service-principal --username appID --tenant tenantID --password /path/to/cert
+az login --service-principal --username appID --tenant tenantID --password PASSWORD
+az login --service-principal --username appID --tenant tenantID --password /path/to/cert
 ```
 
 {% hint style="info" %}
@@ -72,8 +72,8 @@ When logged in with `az login` in any way, you can start to enumerate what is on
 If you required the `--allow-no-subscriptions` flag to even successfully log in, there is not much you can enumerate, but still some things. For example, the Active Directory (AD) environment contains users, applications, and other useful things.&#x20;
 
 ```shell-session
-$ az ad app list
-$ az ad user list
+az ad app list
+az ad user list
 ```
 
 Especially the `user list` can be useful, as not only do you get names, email addresses, and other information. But sometimes passwords or other sensitive information is put in fields they're not supped to be in, which are public for everyone to read.&#x20;
@@ -99,7 +99,7 @@ Server=tcp:[someserver].database.windows.net,1433;Initial Catalog=[database];Per
 You can connect to the database using these credentials, and enumerate what is in them, or even change things if you have access. Use [mssql-cli](https://github.com/dbcli/mssql-cli) for a command-line tool, or [Microsoft SQL Server Management Studio](https://learn.microsoft.com/en-us/sql/ssms/download-sql-server-management-studio-ssms?view=sql-server-ver16) for a GUI tool that automatically enumerates the tables and databases.&#x20;
 
 ```shell-session
-$ mssql-cli -S [someserver].database.windows.net -d [database] -U [username] -P [password]
+mssql-cli -S [someserver].database.windows.net -d [database] -U [username] -P [password]
 ```
 
 {% hint style="info" %}

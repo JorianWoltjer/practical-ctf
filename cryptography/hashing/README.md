@@ -75,7 +75,7 @@ To create such a file you can use the [poc\_no.sh](https://github.com/cr-marcste
 In the example above I used a file containing `"A"*64 + "B"*64 + "C"*64 + "test"` as the prefix. This will make sure the identical prefix starts with AAA...CCC and the collision blocks start with "test". \
 Then after this, I added `"D"*64 + "E"*64 + "F"*64` to the generated collisions because any data after will only change the hash, but the collision will remain.&#x20;
 
-<pre class="language-shell-session"><code class="lang-shell-session"><strong>$ python3 -c 'print("A"*64 + "B"*64 + "C"*64 + "test", end="")' > prefix  # Create prefix
+<pre class="language-shellscript"><code class="lang-shellscript"><strong>$ python3 -c 'print("A"*64 + "B"*64 + "C"*64 + "test", end="")' > prefix  # Create prefix
 </strong><strong>$ ../scripts/poc_no.sh prefix  # Do collision (takes a few minutes)
 </strong>...
 <strong>$ md5sum collision*.bin  # MD5 sums are the same
@@ -242,7 +242,7 @@ In HTML, this can be done by looking at the `innerHTML` with `charCodeAt(102)` i
 1. [https://arw.me/f/1.html](https://arw.me/f/1.html)
 2. [https://arw.me/f/2.html](https://arw.me/f/2.html)
 
-<pre class="language-shell-session"><code class="lang-shell-session"><strong>$ wget https://arw.me/f/1.html &#x26;&#x26; wget https://arw.me/f/2.html
+<pre class="language-shellscript"><code class="lang-shellscript"><strong>$ wget https://arw.me/f/1.html &#x26;&#x26; wget https://arw.me/f/2.html
 </strong><strong>$ sha1sum 1.html 2.html  # SHA1 collision
 </strong>ba97502d759d58f91ed212d7c981e0cfdfb70eef  1.html
 ba97502d759d58f91ed212d7c981e0cfdfb70eef  2.html

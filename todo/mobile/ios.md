@@ -6,7 +6,7 @@ description: Reverse Engineering iOS applications in .app format
 
 iOS apps are not as easily reverse-engineered as most Android apps, because they are compiled into a binary. When you run the `file` command on the binary, you should see Mach-O which confirms this is an iOS application:
 
-<pre class="language-shell-session"><code class="lang-shell-session"><strong>$ file app
+<pre class="language-shellscript"><code class="lang-shellscript"><strong>$ file app
 </strong>app: Mach-O 64-bit x86_64 executable, flags:&#x3C;NOUNDEFS|DYLDLINK|TWOLEVEL|PIE>
 </code></pre>
 

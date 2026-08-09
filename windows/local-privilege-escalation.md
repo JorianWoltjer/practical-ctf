@@ -215,7 +215,7 @@ Perhaps the most interesting of all of these is 1, the directory containing the 
 
 When having confirmed that a writable searched directory exists, we need to find what DLLs are loaded by the executable. A very unscientific way of doing this is simply searching for `.dll` names in the program binary after transferring it over to your Linux machine:
 
-<pre class="language-shell-session"><code class="lang-shell-session"><strong>$ grep -Eao '\w+\.dll' Program.exe | sort -u
+<pre class="language-shellscript"><code class="lang-shellscript"><strong>$ grep -Eao '\w+\.dll' Program.exe | sort -u
 </strong>0.dll
 <strong>MyLibrary.dll
 </strong>VCRUNTIME140.dll

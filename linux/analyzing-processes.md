@@ -35,7 +35,7 @@ procdump() (
 
 After defining it like this, you can take a PID and dump it:
 
-<pre class="language-shell-session"><code class="lang-shell-session"><strong>$ prodump 1337
+<pre class="language-shellscript"><code class="lang-shellscript"><strong>$ prodump 1337
 </strong>1337_mem_7fcddc835000.bin
 ...
 </code></pre>
@@ -48,7 +48,7 @@ This is a special directory, that links to the **current process**'s `/proc` fol
 
 [strace](https://man7.org/linux/man-pages/man1/strace.1.html) is a Linux tool that **traces syscalls**. You can attach it to a process, and it will print all the syscalls and their parameters that are being called when they happen. This can be incredibly insightful when reverse engineering what a process is doing, as you can interactively see calls that normally happen in the background.&#x20;
 
-<pre class="language-shell-session"><code class="lang-shell-session"><strong>$ strace ./binary
+<pre class="language-shellscript"><code class="lang-shellscript"><strong>$ strace ./binary
 </strong>execve("./binary", ["./binary"], 0x7ffe2c32ca40 /* 41 vars */) = 0
 brk(NULL)                               = 0x555b9afcc000
 mmap(NULL, 8192, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7f84f4653000
@@ -57,7 +57,7 @@ mmap(NULL, 8192, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7f8
 
 Even better, you can also **attach** it to **other processes** just requiring a Process ID (PID). You just need permission to read the necessary files, which only the root user and owner of the process has. If a process is running as your user, but in another terminal you don't have access to for example, this can attach to the process and give you a lot of information.&#x20;
 
-<pre class="language-shell-session"><code class="lang-shell-session"><strong>$ strace -p 1337
+<pre class="language-shellscript"><code class="lang-shellscript"><strong>$ strace -p 1337
 </strong>strace: Process 72722 attached
 restart_syscall(&#x3C;... resuming interrupted read ...>) = 0
 fcntl(0, F_GETFL)                       = 0x2 (flags O_RDWR)
@@ -68,7 +68,7 @@ fcntl(0, F_SETFL, O_RDWR|O_NONBLOCK)    = 0
 For extracting useful information from these syscalls, you will often see arguments **truncated** to 32 characters **by default**. You can change this limitation using the **`-s` argument** and provide a much larger maximum to get the full data.&#x20;
 
 ```shell-session
-$ strace -p 1337 -s 99999
+strace -p 1337 -s 99999
 ```
 {% endhint %}
 
@@ -76,7 +76,7 @@ $ strace -p 1337 -s 99999
 
 There are pseudo-terminals in the `/dev/pts` directory, that you might see the TTY column of a `ps` or `w` command.&#x20;
 
-<pre class="language-shell-session"><code class="lang-shell-session"><strong>$ ps auxt | grep pts
+<pre class="language-shellscript"><code class="lang-shellscript"><strong>$ ps auxt | grep pts
 </strong>user     658  0.0  0.0  10496  5488 pts/0    Ss+  17:17   0:00 -bash
 </code></pre>
 
@@ -86,7 +86,7 @@ These can give you access to the input of the process, meaning you can read the 
 Due to a **race condition** of both processes trying to read the same data at the same time, you might not receive all data, as only one can actually receive it
 {% endhint %}
 
-<pre class="language-shell-session"><code class="lang-shell-session"># # Read per character and print as hex
+<pre class="language-shellscript"><code class="lang-shellscript"># # Read per character and print as hex
 <strong>$ while true; do cat /dev/pts/1; done 2>/dev/null | xxd -c1
 </strong>00000000: 68  h
 00000001: 65  e
@@ -152,7 +152,7 @@ If `cc` or another compiler isn't available, try compiling it yourself on anothe
 
 When that payload is placed on the `hacker` account for example, and the `admin` user tries to log in using `su hacker`, this payload executes in their terminal:
 
-<pre class="language-shell-session"><code class="lang-shell-session"><strong>admin@machine$ su hacker  # Trigger
+<pre class="language-shellscript"><code class="lang-shellscript"><strong>admin@machine$ su hacker  # Trigger
 </strong>Password:
 exit
 id > /tmp/pwned
@@ -199,12 +199,12 @@ A few more tricks that may be useful in some cases, highly specific to the type 
 
 When a victim logs in as a user where you can write their .bashrc file, you can make them execute arbitrary commands before starting their shell (such as a reverse shell). To get a **clean log** of the STDIN, STDOUT and STDERR combined into one file as output you can use a command like this as the backdoor:
 
-<pre class="language-bash" data-title=".bashrc"><code class="lang-bash"><strong>script -qfc /bin/bash /tmp/out
+<pre class="language-bash" data-title=".bashrc"><code class="lang-shellscript"><strong>script -qfc /bin/bash /tmp/out
 </strong></code></pre>
 
 This command won't capture the STDIN of a password input for example, **only what is displayed** on the screen. If a user or an automated system tries to type into a hidden input like the `sudo` prompt, you can try to **capture all the input** using the `cat` command without any arguments:
 
-<pre class="language-bash" data-title=".bashrc"><code class="lang-bash"><strong>cat > /tmp/out
+<pre class="language-bash" data-title=".bashrc"><code class="lang-shellscript"><strong>cat > /tmp/out
 </strong></code></pre>
 
 ### Enable history files

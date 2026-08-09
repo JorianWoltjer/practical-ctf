@@ -53,7 +53,7 @@ This command above would mean the files is readable, writable, and executable by
 
 Some more useful syntax you might see is using the `+` symbol in the mode bits, followed by a permission. This is some short syntax to **add** the permission to the bits if it wasn't already there. Without further specification, it will apply the permission to all 3 pairs.&#x20;
 
-<pre class="language-shell-session"><code class="lang-shell-session">rw- rw- r--
+<pre class="language-shellscript"><code class="lang-shellscript">rw- rw- r--
 <strong>$ chmod +x file  # Add executable permission for everyone
 </strong>rwx rwx r-x
 $ chmod +s file  # Add setuid permission to user and group owner
@@ -62,7 +62,7 @@ rws rws r-x
 
 You can also specify with the user (`u`), group (`g`) or other users (`o`) what permissions you need exactly without having to think about the binary numbers. Simply prefix one of these letters before the permission to only apply it there.&#x20;
 
-<pre class="language-shell-session"><code class="lang-shell-session">rw- rw- r--
+<pre class="language-shellscript"><code class="lang-shellscript">rw- rw- r--
 <strong>$ chmod u+x file  # Add executable permission for the user owner
 </strong>rwx rw- r--
 <strong>$ chmod o+rwx file  # Add all permissions for other users
@@ -73,7 +73,7 @@ You can also specify with the user (`u`), group (`g`) or other users (`o`) what 
 
 Sometimes you might see a `+` plus symbol after the permissions of a file/directory in `ls -l`. This means it has additional, more specific permissions that might be abusable. To view these permissions, use the `getfacl` command:
 
-<pre class="language-shell-session"><code class="lang-shell-session"><strong>$ getfacl -t file.txt
+<pre class="language-shellscript"><code class="lang-shellscript"><strong>$ getfacl -t file.txt
 </strong>USER   root      rwx
 user   john      rw-
 GROUP  root      rwx
@@ -86,7 +86,7 @@ Here the `-t` argument gives a simpler layout of the results. You can see the US
 You can find all files with extra ACL permissions with the following recursive command:
 
 ```shell-session
-$ getfacl -R -s -t / 2>/dev/null
+getfacl -R -s -t / 2>/dev/null
 ```
 
 In a default system, these permissions are rarely used, so any results may be worth checking out.&#x20;
@@ -109,7 +109,7 @@ After the flag comes the **entry itself**. The format is `[type]:[uid/gid]:[perm
 
 If we wanted to create a _backdoor_ of sorts where it looks like we shouldn't have permissions, but due to ACLs we can still write, we can add our user with `rwx` rights:
 
-<pre class="language-shell-session"><code class="lang-shell-session"><strong>$ sudo setfacl -m u:hacker:rwx dir/
+<pre class="language-shellscript"><code class="lang-shellscript"><strong>$ sudo setfacl -m u:hacker:rwx dir/
 </strong>$ ls -l
 drwxrwx<a data-footnote-ref href="#user-content-fn-1">r-x+</a> 2 root root 4096 Jul  8 09:03 dir
 </code></pre>

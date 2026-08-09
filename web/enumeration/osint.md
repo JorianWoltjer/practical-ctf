@@ -11,7 +11,7 @@ When you have a username of someone and want to find more information about that
 A popular CLI tool is [sherlock](https://github.com/sherlock-project/sherlock), where you can simply provide a username and see all the accounts that were found:
 
 ```shell-session
-$ sherlock USERNAME [USERNAMES ...]
+sherlock USERNAME [USERNAMES ...]
 ```
 
 Another tool I have found to be very useful is the following site:

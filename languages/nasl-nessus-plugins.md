@@ -296,7 +296,7 @@ apt update && apt install ripgrep
 
 If we want to understand the `http_send_recv3` function, for example, we can search for it recursively with the following command to see its usages:
 
-<pre class="language-shell-session" data-overflow="wrap"><code class="lang-shell-session">$ cd /opt/nessus/lib/nessus/plugins.bak
+<pre class="language-shellscript" data-overflow="wrap"><code class="lang-shellscript">$ cd /opt/nessus/lib/nessus/plugins.bak
 <strong>$ rg -F 'http_send_recv3('
 </strong>
 hp_sim_wmi_mapper_unauth_access.nasl
@@ -311,7 +311,7 @@ phpmywebhosting_sql_injection.nasl
 
 For a more complete overview of a command's options and where to `include`it from, we can look for its definition:
 
-<pre class="language-shell-session" data-overflow="wrap"><code class="lang-shell-session"><strong>$ rg -F 'function http_send_recv3('
+<pre class="language-shellscript" data-overflow="wrap"><code class="lang-shellscript"><strong>$ rg -F 'function http_send_recv3('
 </strong>
 http_network.static
 1084:function http_send_recv3(target, port, host, method, item, data, version, add_headers, username, password, fetch404, only_content, no_body, follow_redirect, content_type, exit_on_fail, transport, client_cert, client_private_key, client_private_key_password, unrestricted_redirect)
@@ -319,7 +319,7 @@ http_network.static
 
 We find many possible options, which you may also search for to find examples. We shouldn't include this `.static` file directly in our `.nasl` script, but instead, look for a `.inc` file:
 
-<pre class="language-shell-session"><code class="lang-shell-session"><strong>$ rg -F 'http_network.static'
+<pre class="language-shellscript"><code class="lang-shellscript"><strong>$ rg -F 'http_network.static'
 </strong>
 http.inc
 29:include("http_network.static");
@@ -333,7 +333,7 @@ We saw a function definition above of `http_send_recv3()` with many different pa
 
 Some functions also have _unnamed parameters_, these are less obvious and don't show on the same line as the function name. Instead, in the function body it can reference `_FCT_ANON_ARGS` with an index to find the nth unnamed parameter. You can call only these functions with `func(arg1, arg2)` syntax. You can search the name and look for the first few lines:
 
-<pre class="language-shell-session"><code class="lang-shell-session"><strong>$ rg -F -A 5 'function json_write('
+<pre class="language-shellscript"><code class="lang-shellscript"><strong>$ rg -F -A 5 'function json_write('
 </strong>
 json2.inc
 853:function json_write()

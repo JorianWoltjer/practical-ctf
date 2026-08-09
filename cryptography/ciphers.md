@@ -133,7 +133,7 @@ CLI tool to Solve Substitution Ciphers using a wordlist
 
 It allows you to provide a wordlist and tries every possible combination of words in that list efficiently to find possible solutions that fit with the repeated letters and spacing in a ciphertext.&#x20;
 
-<pre class="language-shell-session"><code class="lang-shell-session"><strong>$ time ./target/release/sub-solver -s "Tcxd dlzhrtm edbe ec tmcpfitd xs ecch rl ifercl"
+<pre class="language-shellscript"><code class="lang-shellscript"><strong>$ time ./target/release/sub-solver -s "Tcxd dlzhrtm edbe ec tmcpfitd xs ecch rl ifercl"
 </strong>[*] Using empty starting key
 [*] Using built-in english wordlist
 [+] Loaded 13255 unique patterns

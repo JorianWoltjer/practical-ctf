@@ -10,7 +10,7 @@ Cron Jobs are a default way to execute commands or scripts in regular intervals.
 
 Cron table files (crontabs) store the configuration for cron jobs. The system-wide crontab is located at `/etc/crontab` which is often readable by all users:
 
-<pre class="language-bash" data-title="/etc/crontab"><code class="lang-bash">SHELL=/bin/sh
+<pre class="language-bash" data-title="/etc/crontab"><code class="lang-shellscript">SHELL=/bin/sh
 PATH=/home/user:/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
 
 # m h dom mon dow user  command
@@ -55,7 +55,7 @@ If you get any error message like these, it means you probably cannot use this t
 
 In the _best-case_ scenario, you can run any command (even `sudo /bin/bash`) as root (without a password):
 
-<pre class="language-bash"><code class="lang-bash">Matching Defaults entries:
+<pre class="language-bash"><code class="lang-shellscript">Matching Defaults entries:
     env_reset, mail_badpass, secure_path=/usr/local/sbin\:/usr/local/bin\:/usr/sbin\:/usr/bin\:/sbin\:/bin
 
 User &#x3C;username> may run the following commands:
@@ -64,7 +64,7 @@ User &#x3C;username> may run the following commands:
 
 Another more common example is that you can only execute a certain program or the `NOPASSWD` tag is not set meaning you do need to enter the _current user's_ password:
 
-<pre class="language-shell-session"><code class="lang-shell-session">User may run the following commands:
+<pre class="language-shellscript"><code class="lang-shellscript">User may run the following commands:
 <strong>    (ALL : ALL) /usr/bin/find
 </strong>
 <strong>$ sudo find
@@ -73,7 +73,7 @@ Another more common example is that you can only execute a certain program or th
 
 Another common syntax to recognize is _which other user_ you execute the command as, as this is not always `root`:
 
-<pre class="language-shell-session"><code class="lang-shell-session">User may run the following commands:
+<pre class="language-shellscript"><code class="lang-shellscript">User may run the following commands:
 <strong>    (administrator) /usr/bin/cat
 </strong>
 <strong>$ sudo -u administrator cat
@@ -83,7 +83,7 @@ Another common syntax to recognize is _which other user_ you execute the command
 
 Sometimes the program itself is not exploitable, but there is an `env_keep` option. This option allows you to keep environment variables while executing the program, that normally get cleared.&#x20;
 
-<pre class="language-shell-session"><code class="lang-shell-session"><strong>$ sudo -l
+<pre class="language-shellscript"><code class="lang-shellscript"><strong>$ sudo -l
 </strong>Matching Defaults entries for user on this host:
     env_reset, env_keep+=LD_PRELOAD, env_keep+=LD_LIBRARY_PATH
 
@@ -98,7 +98,7 @@ If it were `!env_reset` instead, all variables would be kept. This is even more 
 
 Set User ID (SUID) binaries are programs that when executed by anyone, will perform actions with the **permissions of the owner** of the program. All programs are files, and the SUID bit on a program is just a permission like read/write/execute that you might be familiar with. The SUID bit can be seen as an `s` character where there would normally be an `x` for executable permissions:
 
-<pre class="language-shell-session"><code class="lang-shell-session"><strong>$ ls -la /usr/bin/sudo
+<pre class="language-shellscript"><code class="lang-shellscript"><strong>$ ls -la /usr/bin/sudo
 </strong>-rwsr-xr-x 2 root root 168136 Jan  5  2016 /usr/bin/sudo
    ^  ^       ^     ^
 SUID  SGID   user group

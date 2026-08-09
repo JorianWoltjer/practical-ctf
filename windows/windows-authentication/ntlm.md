@@ -103,7 +103,7 @@ hashcat -m 1000 ntlm.hash /list/rockyou.txt
 
 For [#lm-hashes](ntlm.md#lm-hashes "mention"), these can be cracked in **7-byte blocks** due to how they are generated. The passwords are also **case-insensitive** (always uppercase) which drastically reduces the number of characters to try. If we have a password hash that is not empty (`aad3b435b51404ee`) we can split it into chunks and crack it in minutes even with a broad character set:
 
-<pre class="language-shell-session"><code class="lang-shell-session">Password: Sup3r!Str0ng??
+<pre class="language-shellscript"><code class="lang-shellscript">Password: Sup3r!Str0ng??
 LM Hash: 215f2e16e5c68b4e6f5899c6e7963649 -> (215f2e16e5c68b4e, 6f5899c6e7963649)
 
 <strong>$ hashcat -m 3000 215f2e16e5c68b4e -a 3 -1 ?u?d?s ?1?1?1?1?1?1?1
@@ -120,7 +120,7 @@ After which, if we also have the NT hash, we can recover the case-sensitive pass
 Rule to toggle capitalization of 14-character passwords in hashcat
 {% endfile %}
 
-<pre class="language-shell-session" data-overflow="wrap"><code class="lang-shell-session">NT Hash: 8e4fd6f220fad54eaaacaf8f788cd57c
+<pre class="language-shellscript" data-overflow="wrap"><code class="lang-shellscript">NT Hash: 8e4fd6f220fad54eaaacaf8f788cd57c
 
 <strong>$ echo 'SUP3R!STR0NG??' | hashcat -m 1000 8e4fd6f220fad54eaaacaf8f788cd57c -r /list/hashcat/toggles14.rule
 </strong>...

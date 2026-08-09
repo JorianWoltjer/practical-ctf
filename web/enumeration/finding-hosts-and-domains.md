@@ -58,7 +58,7 @@ As you can see there is the `[subdomains]` category that contains URLs to all un
 
 If we combine these two, we can find all subdomains in a list, crawled recursively from URLs:
 
-<pre class="language-shell-session" data-overflow="wrap"><code class="lang-shell-session"><strong>$ gospider -s https://gitbook.com --subs -d 2 cat subs.txt | grep -F '[subdomains]' | cut -d'/' -f3 | sort -u | tee linked-subdomains.txt
+<pre class="language-shellscript" data-overflow="wrap"><code class="lang-shellscript"><strong>$ gospider -s https://gitbook.com --subs -d 2 cat subs.txt | grep -F '[subdomains]' | cut -d'/' -f3 | sort -u | tee linked-subdomains.txt
 </strong>www.gitbook.com
 docs.gitbook.com
 blog.gitbook.com

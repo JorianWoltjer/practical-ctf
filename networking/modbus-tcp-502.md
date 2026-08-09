@@ -35,7 +35,7 @@ Modbus command line utility for reading, writing, and dumping
 
 [This writeup](https://jpdias.me/infosec/iot/2019/11/30/bsides-lx-cisco.html) is a good reference as an example of reading data, understanding it, and then changing it using the tool above. First, we try reading from the different registers, which we can even do in bulk for large ranges at a time. Be careful with this however because if your requested range falls out of the range the server holds it will give an `InvalidAddress` error message. Here we try reading the first 5 values from the Holding registers:
 
-<pre class="language-shell-session"><code class="lang-shell-session"><strong>$ modbus read 10.10.10.10 400001 5
+<pre class="language-shellscript"><code class="lang-shellscript"><strong>$ modbus read 10.10.10.10 400001 5
 </strong>1
 1
 1
@@ -72,7 +72,7 @@ Do dump the entire space, simply keep increasing this amount until you get an er
 These values are all in the 50-60 and 90-110 range which is likely an ASCII string padded with `17`s. We can decode it using [CyberChef](https://gchq.github.io/CyberChef/#recipe=From\_Decimal\('Line%20feed',false\)\&input=MTExCjExOQo5NQoxMDEKMTEwCjk3Cjk4CjEwOAoxMDEKMTAwCjU4CjExNgoxMTQKMTE3CjEwMQ) to `"ow_enabled:false"`. We could try to change this `false` to `true` to see what happens, and then write it back to the Modbus server at the correct offset ([CyberChef](https://gchq.github.io/CyberChef/#recipe=To\_Decimal\('Space',false\)\&input=b3dfZW5hYmxlZDp0cnVl)):
 
 ```shell-session
-$ modbus write 10.10.10.10 400020 116 114 117 101 17
+modbus write 10.10.10.10 400020 116 114 117 101 17
 ```
 
 This was the solution to the challenge, because when the server now reads the Modbus data it finds our altered `"ow_enabled:true"` string instead.&#x20;

@@ -160,7 +160,7 @@ for i in range(5):  # We will predict these
 
 Use `-b` to specify the number of bits per sample, and `-c` for the amount of future samples you want to predict. Then pass it a list of newline-separated samples in a file:
 
-<pre class="language-shell-session"><code class="lang-shell-session">$ python example.py
+<pre class="language-shellscript"><code class="lang-shellscript">$ python example.py
 25
 233
 235

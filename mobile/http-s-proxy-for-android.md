@@ -88,7 +88,7 @@ openssl x509 -inform DER -in cacert.der -out cacert.pem
 
 We need to also give it a correct name consisting of the "issuer hash", which can be found like this:
 
-<pre class="language-bash"><code class="lang-bash"><strong>openssl x509 -inform PEM -subject_hash_old -in cacert.pem | head -1
+<pre class="language-bash"><code class="lang-shellscript"><strong>openssl x509 -inform PEM -subject_hash_old -in cacert.pem | head -1
 </strong>9a5ba575
 </code></pre>
 
@@ -104,14 +104,14 @@ This part was tested in **API version <= 28** (Android 10) to avoid issues with 
 
 We need to move the certificate from our host to the Android device. To do this, we need to set a `-writable-system` flag on the device with the `emulator` tool. Check out [#adb](setup.md#adb "mention") for more information about how to access this binary.
 
-<pre class="language-shell-session"><code class="lang-shell-session"><strong>$ emulator -list-avds
+<pre class="language-shellscript"><code class="lang-shellscript"><strong>$ emulator -list-avds
 </strong>PixelXL27
 <strong>$ emulator -avd PixelXL27 -writable-system
 </strong></code></pre>
 
 Next we need to mount the directory as writable so that we can copy files into it:
 
-<pre class="language-shell-session"><code class="lang-shell-session"><strong>$ adb root  # Start ADB daemon as root
+<pre class="language-shellscript"><code class="lang-shellscript"><strong>$ adb root  # Start ADB daemon as root
 </strong>restarting adbd as root
 <strong>$ adb remount  # Remount /system to update read-only to writable
 </strong>remount succeeded

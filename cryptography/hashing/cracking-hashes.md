@@ -43,7 +43,7 @@ Hashcat:                $pkzip$1*2*2*0*11*5*22dc8822*0*42*0*11*55ee*bfcbf39396ab
 
 Sometimes you also need to **extract** a hash from a password-protected ZIP file for example. This is where John has a lot of useful tools. In the [`john/run`](https://github.com/openwall/john/tree/bleeding-jumbo/run) directory of your John the Ripper installation, there should be a lot of scripts and programs that allow you to convert certain files to the john format. For `.zip` archives there is the `zip2john` utility:
 
-<pre class="language-shell-session"><code class="lang-shell-session"><strong>$ zip2john test.zip
+<pre class="language-shellscript"><code class="lang-shellscript"><strong>$ zip2john test.zip
 </strong>ver 1.0 efh 5455 efh 7875 test.zip/flag.txt PKZIP Encr: 2b chk, TS_chk, cmplen=17, decmplen=5, crc=22DC8822 ts=55EE cs=55ee type=0
 test.zip/flag.txt:$pkzip$1*2*2*0*11*5*22dc8822*0*42*0*11*55ee*bfcbf39396ab87b78eb574a02dd5020f23*$/pkzip$:flag.txt:test.zip::test.zip
 <strong>$ zip2john test.zip > john.hash
@@ -55,7 +55,7 @@ There are a lot of files that can be converted to john like this, just find one 
 
 You can also use John to convert the hashes from a file, and then actually crack them with **Hashcat**. As stated above hashcat has a slightly different hash format, but from what I've found it's almost always just splitting the john hash by `:` colons and then taking the second part. That way you're only getting the hash without any other information.&#x20;
 
-<pre class="language-shell-session"><code class="lang-shell-session"><strong>$ cat john.hash | awk -F: '{print $2}' > hashcat.hash
+<pre class="language-shellscript"><code class="lang-shellscript"><strong>$ cat john.hash | awk -F: '{print $2}' > hashcat.hash
 </strong><strong>$ cat hashcat.hash
 </strong>$pkzip$1*2*2*0*11*5*22dc8822*0*42*0*11*55ee*bfcbf39396ab87b78eb574a02dd5020f23*$/pkzip$
 </code></pre>
@@ -83,7 +83,7 @@ Hashcat also has a few different **attack** **modes** for how to generate the pa
 To simply go through a wordlist for cracking, you can use attack mode 0 (`-a 0`). Then just provide the path to the wordlist after the file containing the hash:
 
 ```shell-session
-$ hashcat -m 0 hash.txt -a 0 /list/rockyou.txt
+hashcat -m 0 hash.txt -a 0 /list/rockyou.txt
 ```
 
 ### [Combinator attack](https://hashcat.net/wiki/doku.php?id=combinator_attack)
@@ -91,7 +91,7 @@ $ hashcat -m 0 hash.txt -a 0 /list/rockyou.txt
 Similar to the Dictionary attack, you can combine two dictionaries to try all combinations of both lists. This could be useful with first and last names for example. Just use attack mode 1 (`-a 1`) and specify 2 wordlists this time.&#x20;
 
 ```shell-session
-$ hashcat -m 0 hash.txt -a 1 dict1.txt dict2.txt
+hashcat -m 0 hash.txt -a 1 dict1.txt dict2.txt
 ```
 
 You can make this attack a lot more powerful using [#rules](cracking-hashes.md#rules "mention") to alter the words in the dictionary before guessing them (using the `-j` and `-k` arguments). This way you can mess with uppercase/lowercase, prefixes, suffixes, and a lot more. For an example using the combinator attack with rules see this writeup:
@@ -127,7 +127,7 @@ password?d         => password0 - password9  # Can put text in mask
 {% endcode %}
 
 ```shell-session
-$ hashcat -m 0 hash.txt -a 3 -1 ?l?u ?1?l?l?l?l?l19?d?d
+hashcat -m 0 hash.txt -a 3 -1 ?l?u ?1?l?l?l?l?l19?d?d
 ```
 
 #### Cracking IP addresses
@@ -142,7 +142,7 @@ You can quickly use the `-j` argument to write a single rule in the argument. Th
 
 To see exactly what passwords a rule generated you can use the `--stdout` flag to just print the generated passwords to the terminal instead of cracking anything:
 
-<pre class="language-shell-session"><code class="lang-shell-session"><strong>$ cat list.txt
+<pre class="language-shellscript"><code class="lang-shellscript"><strong>$ cat list.txt
 </strong>password
 secret
 root
@@ -154,7 +154,7 @@ ROOT123
 
 Using actual `.rule` files with the `-r` argument you can even specify multiple rules to create lots of passwords quickly:
 
-<pre class="language-shell-session"><code class="lang-shell-session"><strong>$ cat case.rule
+<pre class="language-shellscript"><code class="lang-shellscript"><strong>$ cat case.rule
 </strong>l
 u
 <strong>$ cat 123.rule
@@ -194,7 +194,7 @@ A list of example hashes with their name and john mode
 
 John is pretty specific with its arguments. For a custom wordlist, make sure to use `-wordlist=` with the `=` sign. If you do not include the `=` sign it will give a weird "invalid UTF-8" error. Here is an example of how you should run john:
 
-<pre class="language-shell-session" data-title="Cracking an MD5 hash"><code class="lang-shell-session"><strong>$ cat hash.txt
+<pre class="language-shellscript" data-title="Cracking an MD5 hash"><code class="lang-shellscript"><strong>$ cat hash.txt
 </strong>5ebe2294ecd0e0f08eab7690d2a6ee69
 <strong>$ john --wordlist=/list/rockyou.txt --format=raw-md5 hash.txt 
 </strong>Loaded 1 password hash (Raw-MD5 [MD5 256/256 AVX2 8x3])
@@ -212,19 +212,19 @@ The `/etc/shadow` file on Linux contains the password hashes for all users with 
 To get the usernames and other useful information for John, also get the `/etc/passwd` file. We can then use these files with the `unshadow` tool from the `john/run` directory:
 
 ```shell-session
-$ ~/john/run/unshadow passwd shadow > hashes.txt
+~/john/run/unshadow passwd shadow > hashes.txt
 ```
 
 Then we get a `hashes.txt` file that `john` can read. Just put in your wordlist of choice, and get cracking!
 
 ```shell-session
-$ john hashes.txt --wordlist=rockyou.txt
+john hashes.txt --wordlist=rockyou.txt
 ```
 
 When it finds a hash, it will output it to the terminal. But if you ever lose it, `john` saves it for you so you can always use `--show` on the hashes file to see what the password was that it found.&#x20;
 
 ```shell-session
-$ john --show hashes.txt
+john --show hashes.txt
 ```
 
 Finally, you can use `su [username]` to log into the user you cracked, and see if you can escalate more with your new privileges.&#x20;
@@ -238,14 +238,14 @@ Packet captures can capture Wifi WEP/WPA handshakes, which can be cracked offlin
 To extract hashes from a `.pcap` file, you can use [this site](https://hashcat.net/cap2hashcat/) or download `hcxtools` yourself:
 
 ```shell-session
-$ git clone https://github.com/ZerBea/hcxtools && cd hcxtools
-$ make
-$ make install
+git clone https://github.com/ZerBea/hcxtools && cd hcxtools
+make
+make install
 ```
 
 Then after it's installed, you can use the `hcxpcapngtool` command to extract the handshakes from the capture. Then use hashcat with mode 22000 or 22001 to crack the password:
 
-<pre class="language-shell-session"><code class="lang-shell-session"><strong>$ hcxpcapngtool capture.pcap -o capture.hashes
+<pre class="language-shellscript"><code class="lang-shellscript"><strong>$ hcxpcapngtool capture.pcap -o capture.hashes
 </strong><strong>$ cat capture.hashes
 </strong>WPA*02*a462a7029ad5ba30b6af0df391988e45*000c4182b255*000d9382363a*436f6865726572*3e8e967dacd960324cac5b6aa721235bf57b949771c867989f49d04ed47c6933*0203007502010a00100000000000000000cdf405ceb9d889ef3dec42609828fae546b7add7baecbb1a394eac5214b1d386000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001630140100000fac020100000fac040100000fac020000*02
 <strong>$ hashcat -m 22000 hash.txt list.txt
@@ -259,7 +259,7 @@ After you find the password, you can use Wireshark to decrypt the packets (see [
 
 WEP is an old Wifi encryption standard where every device uses the same key. It also happens to be easily crackable with enough traffic. It requires lots of IVs (Initialization Vectors), which can come from lots of normal traffic, or you can manually send specific packets that would trigger IVs to be generated if you have access to the network (see [this tutorial](https://www.aircrack-ng.org/doku.php?id=simple_wep_crack)). When you have a packet capture with enough information, you can use [`aircrack-ng`](https://www.aircrack-ng.org/) to quickly find the key:
 
-<pre class="language-shell-session"><code class="lang-shell-session"><strong>$ aircrack-ng capture.cap
+<pre class="language-shellscript"><code class="lang-shellscript"><strong>$ aircrack-ng capture.cap
 </strong>...
 KEY FOUND! [ 1F:1F:1F:1F:1F ]
 </code></pre>

@@ -45,12 +45,12 @@ Some devices don't use ARM and should use regular `x86_64` instead. In this case
 Use these binaries like you would any other `gcc` compiler, for example:
 
 ```shell-session
-$ x86_64-linux-android27-clang program.c -o program
+x86_64-linux-android27-clang program.c -o program
 ```
 
 Then you can copy this binary over to the device using ADB, and run it:
 
-<pre class="language-shell-session" data-overflow="wrap"><code class="lang-shell-session"><strong>$ adb push ./program /data/local/tmp/program
+<pre class="language-shellscript" data-overflow="wrap"><code class="lang-shellscript"><strong>$ adb push ./program /data/local/tmp/program
 </strong><strong>$ adb shell
 </strong><strong># cd /data/local/tmp/
 </strong><strong># file program

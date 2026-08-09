@@ -641,7 +641,7 @@ As the above repository shows in the [example](https://github.com/extremecoders-
 
 These `.pyc` files are the compiled Python bytecode, which is not human-readable. For that, we can use [uncompyle6](https://github.com/rocky/python-uncompyle6/) or [pycdc](https://github.com/zrax/pycdc) to decompile this bytecode into close to the original source code.&#x20;
 
-<pre class="language-shell-session"><code class="lang-shell-session"><strong>$ python3 pyinstxtractor.py example.exe
+<pre class="language-shellscript"><code class="lang-shellscript"><strong>$ python3 pyinstxtractor.py example.exe
 </strong>[+] Processing dist/example.exe
 [+] Pyinstaller version: 2.1+
 [+] Python version: 36
@@ -675,8 +675,8 @@ You should be able to run the `example.pyc` file with `python` like you normally
 
 > ImportError: `libffi.so.6`: cannot open shared object file: No such file or directory
 
-<pre class="language-shell-session"><code class="lang-shell-session">$ cd armored.exe_extracted
-<strong>$ LD_LIBRARY_PATH=. python3.6 armored.pyc
+<pre class="language-shellscript"><code class="lang-shellscript">cd armored.exe_extracted
+<strong>LD_LIBRARY_PATH=. python3.6 armored.pyc
 </strong></code></pre>
 
 Note the specific Python version here, as the _magic number_ might not line up with your default version. Just use `apt` to install the version and possibly `-distutils` of it too when using `pip`.
@@ -684,8 +684,8 @@ Note the specific Python version here, as the _magic number_ might not line up w
 Then after this, there still might be errors involving **Python imports** which should normally be included in the binary. To get these back as `.pyc` files, they are simply located in the \
 `PYZ-00.pyz_extracted` folder that was also created by `pyinstxtractor`. A simple solution is to **copy these files next to your main file**:
 
-<pre class="language-shell-session"><code class="lang-shell-session"><strong>$ cp -r PYZ-00.pyz_extracted/* .
-</strong>$ LD_LIBRARY_PATH=. python3.6 armored.pyc
+<pre class="language-shellscript"><code class="lang-shellscript"><strong>cp -r PYZ-00.pyz_extracted/* .
+</strong>LD_LIBRARY_PATH=. python3.6 armored.pyc
 </code></pre>
 
 This should get the binary running like normal, with the big change being that it is in its unpacked form, where we can see all the libraries. This allows us to **hijack libraries** by changing their code. After doing so, the mysterious main code will load our library, from which we can extract information about the calling code at runtime!\
@@ -697,7 +697,7 @@ print("Hello from psutil")
 ```
 {% endcode %}
 
-<pre class="language-shell-session"><code class="lang-shell-session"><strong>$ mv psutil/ psutil.bak/
+<pre class="language-shellscript"><code class="lang-shellscript"><strong>$ mv psutil/ psutil.bak/
 </strong>$ LD_LIBRARY_PATH=. python3.6 armored.pyc
 Hello from psutil
 </code></pre>
@@ -801,7 +801,7 @@ with open("output.pyc", "wb") as f:
     f.write(marshal.dumps(code))
 </code></pre>
 
-<pre class="language-shell-session"><code class="lang-shell-session"><strong>$ uncompyle6 output.pyc
+<pre class="language-shellscript"><code class="lang-shellscript"><strong>$ uncompyle6 output.pyc
 </strong>a = 'Hello, world!'
 print(a)
 </code></pre>
@@ -954,7 +954,7 @@ The most important pieces of syntax that it can turn into pickle are the followi
 
 The next section will use the Pickora syntax to easily create pickle data, which can be compiled like so:
 
-<pre class="language-bash"><code class="lang-bash"><strong>pickora -c 'from system import os; system("id")' -o output.pkl
+<pre class="language-bash"><code class="lang-shellscript"><strong>pickora -c 'from system import os; system("id")' -o output.pkl
 </strong># or from a source file:
 echo -e 'from system import os\nsystem("id")' > payload.py
 <strong>pickora payload.py -o output.pkl
@@ -1047,7 +1047,7 @@ with open('something.pkl', 'wb') as f:
 ```
 {% endcode %}
 
-<pre class="language-shell-session" data-title="CLI Disassembly"><code class="lang-shell-session"><strong>$ python3 -m pickletools something.pkl -a
+<pre class="language-shellscript" data-title="CLI Disassembly"><code class="lang-shellscript"><strong>$ python3 -m pickletools something.pkl -a
 </strong>    0: \x80 PROTO      4              Protocol version indicator.
     2: \x95 FRAME      7              Indicate the beginning of a new frame.
    11: K    BININT1    1              Push a one-byte unsigned integer.
@@ -1091,7 +1091,7 @@ A common opcode is `MEMOIZE`, which stores the stack top in a special place for 
 
 While static analysis can give a decent idea, you can see a lot quickly when simply running the code in the pickled data. To get only the result of a deserialization, run:
 
-<pre class="language-shell-session"><code class="lang-shell-session"><strong>$ python3 -m pickle x.pickle
+<pre class="language-shellscript"><code class="lang-shellscript"><strong>$ python3 -m pickle x.pickle
 </strong>(1, 2)
 </code></pre>
 

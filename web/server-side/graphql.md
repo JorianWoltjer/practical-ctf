@@ -77,7 +77,7 @@ The following tool implements this:
 Fuzz GraphQL APIs to find names and build a schema
 {% endembed %}
 
-<pre class="language-shell-session"><code class="lang-shell-session"><strong>$ clairvoyance --help
+<pre class="language-shellscript"><code class="lang-shellscript"><strong>$ clairvoyance --help
 </strong>usage: clairvoyance [-h] [-v] [-i &#x3C;file>] [-o &#x3C;file>] [-d &#x3C;string>] [-H &#x3C;header>] [-c &#x3C;int>] [-w &#x3C;file>] [-wv] [-x &#x3C;string>] [-k]
                     [-m &#x3C;int>] [-b &#x3C;int>] [-p {slow,fast}] [--progress]
                     url

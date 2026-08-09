@@ -24,7 +24,7 @@ adb shell /data/local/tmp/frida-server
 {% hint style="info" %}
 Make sure your device is **rooted** before attempting to run `frida-server`, otherwise, you will receive the following error:
 
-<pre class="language-shell-session" data-overflow="wrap"><code class="lang-shell-session">$ adb shell /data/local/tmp/frida-server
+<pre class="language-shellscript" data-overflow="wrap"><code class="lang-shellscript">$ adb shell /data/local/tmp/frida-server
 <strong>Unable to load SELinux policy from the kernel: Failed to open file ?/sys/fs/selinux/policy?: Permission denied
 </strong></code></pre>
 
@@ -47,7 +47,7 @@ Commands like `frida`, `frida-ps` and `frida-trace` should now become available 
 
 The `-U` flag should be added to **all commands** because it will use the Android bridge, otherwise you will act on your host system. The simplest command is listing processes with [`frida-ps`](https://frida.re/docs/frida-ps/):
 
-<pre class="language-shell-session" data-title="List Processes"><code class="lang-shell-session"><strong>$ frida-ps -Ua
+<pre class="language-shellscript" data-title="List Processes"><code class="lang-shellscript"><strong>$ frida-ps -Ua
 </strong> PID  Name         Identifier                             
 ----  -----------  ---------------------------------------
 <strong>5852  Chrome       com.android.chrome
@@ -82,7 +82,7 @@ What this tool is really made for is logging calls to functions or methods while
 
 From the command-line you can also quickly set up a default hook like this (`-j` = Java Methods, `-i` for native functions):
 
-<pre class="language-shell-session"><code class="lang-shell-session"><strong>$ frida-trace -U -F -j '*!decrypt'
+<pre class="language-shellscript"><code class="lang-shellscript"><strong>$ frida-trace -U -F -j '*!decrypt'
 </strong>Instrumenting...
 MainActivity.decrypt: Auto-generated handler at "C:\...\decrypt.js"
 Started tracing 1 function. Web UI available at http://localhost:2762/

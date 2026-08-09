@@ -13,7 +13,7 @@ description: >-
 You can run a raw request through `sqlmap` with cookies and POST to find any injection:
 
 ```shell-session
-$ sqlmap -r r.txt --batch
+sqlmap -r r.txt --batch
 ```
 
 * `--level=5` tests more inputs, like HTTP headers
@@ -113,7 +113,7 @@ int sqlite3_extension_init(sqlite3 *db, char **pzErrMsg, const sqlite3_api_routi
 </code></pre>
 
 ```shell-session
-$ gcc -s -g -fPIC -shared extension.c -o extension.so
+gcc -s -g -fPIC -shared extension.c -o extension.so
 ```
 
 Then from inside a CLI query, we can call the function with a path to the compiled extension:

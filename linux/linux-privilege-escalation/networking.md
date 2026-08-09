@@ -10,7 +10,7 @@ Developers often only expose ports to the public when they need to, so unnecessa
 
 First off, you can **view all the listening ports** with the following command:
 
-<pre class="language-shell-session"><code class="lang-shell-session"><strong>$ netstat -punta | grep LISTEN
+<pre class="language-shellscript"><code class="lang-shellscript"><strong>$ netstat -punta | grep LISTEN
 </strong>tcp        0      0 0.0.0.0:22              0.0.0.0:*               LISTEN      -
 tcp        0      0 127.0.0.1:3000          0.0.0.0:*               LISTEN      -
 tcp        0      0 127.0.0.1:3306          0.0.0.0:*               LISTEN      -
@@ -34,7 +34,7 @@ A tool with a client and server to tunnel traffic to a target's localhost
 
 Chisel is an HTTP tunneling tool that is very easy to set up. You simply need a **server** on your own machine, and a **client** on the target machine that connects to your server. Simply **copy** **a binary** from the [releases](https://github.com/jpillora/chisel/releases) (Linux or Windows) to you and your target, and then the basic commands are as follows:
 
-<pre class="language-shell-session"><code class="lang-shell-session"><strong>$ chisel server -p 8080 --reverse  # Attacker: server
+<pre class="language-shellscript"><code class="lang-shellscript"><strong>$ chisel server -p 8080 --reverse  # Attacker: server
 </strong>2023/01/01 00:00:00 server: Reverse tunneling enabled
 2023/01/01 00:00:00 server: Fingerprint raoElJaMVZlkiW9tCVXfLxR8IpBoQayS7wqa2ntl8sk=
 2023/01/01 00:00:00 server: Listening on http://0.0.0.0:8080
@@ -73,7 +73,7 @@ Proxychains is a tool that allows you to proxy existing tools to your new socks 
 
 With this set, you can now simply **prepend** `proxychains` to the command, and your localhost becomes the target localhost!
 
-<pre class="language-shell-session"><code class="lang-shell-session"><strong>$ proxychains curl localhost:3000
+<pre class="language-shellscript"><code class="lang-shellscript"><strong>$ proxychains curl localhost:3000
 </strong>[proxychains] config file found: /etc/proxychains.conf
 [proxychains] preloading /usr/lib/x86_64-linux-gnu/libproxychains.so.4
 [proxychains] DLL init: proxychains-ng 4.14
@@ -199,6 +199,6 @@ Now this doubly-tunneled route should be seamlessly accessible using `nmap` and 
 {% hint style="info" %}
 **Tip**: A special hardcoded IP address in ligolo-ng is _240.0.0.1_, which redirects to 127.0.0.1 (localhost) of the agent that the interface belongs to. This can be used to access internally-listening services as well. You only need to add this route to the agent's tun interface:
 
-<pre class="language-bash"><code class="lang-bash"><strong>sudo ip route add 240.0.0.1/32 dev ligolo
+<pre class="language-bash"><code class="lang-shellscript"><strong>sudo ip route add 240.0.0.1/32 dev ligolo
 </strong></code></pre>
 {% endhint %}

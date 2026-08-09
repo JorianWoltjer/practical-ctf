@@ -15,9 +15,9 @@ Tool to extract files from an android backup
 When you have the latest release downloaded, simply start it with java to unpack your `.ab` file into a `.tar` file:
 
 ```shell-session
-$ java -jar abe.jar unpack backup.ab backup.tar [password]  # Unpack into TAR
-$ mkdir backup  # Create final directory
-$ tar -xvf backup.tar -C backup  # Extract files from TAR into directory
+java -jar abe.jar unpack backup.ab backup.tar [password]  # Unpack into TAR
+mkdir backup  # Create final directory
+tar -xvf backup.tar -C backup  # Extract files from TAR into directory
 ```
 
 {% hint style="info" %}
@@ -72,7 +72,7 @@ Then the final thing required is the **salt** for the hash. You can find it by l
 You can simply connect to it with the sqlite3 command:
 
 ```shell-session
-$ sqlite3 locksettings.db
+sqlite3 locksettings.db
 ```
 
 Then you can find the password salt by running the following query:
@@ -114,7 +114,7 @@ sqlite> select value from locksettings where name='lockscreen.password_type';
 
 Then finally, you can start hashcat to crack the password, for example:
 
-<pre class="language-shell-session"><code class="lang-shell-session"><strong>$ hashcat -m 10 hash.txt -a 3 ?d?d?d?d
+<pre class="language-shellscript"><code class="lang-shellscript"><strong>$ hashcat -m 10 hash.txt -a 3 ?d?d?d?d
 </strong>0e20bdcf52b00002c8df35c963b71298:31b783f0b0c95dfb:1337
 </code></pre>
 

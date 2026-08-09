@@ -28,14 +28,14 @@ One very powerful feature of bash is its ability to chain multiple commands toge
 
 You can simply execute multiple after each other commands in one line by separating them with a `;` semicolon:
 
-<pre class="language-shell-session"><code class="lang-shell-session"><strong>$ echo a; echo b
+<pre class="language-shellscript"><code class="lang-shellscript"><strong>$ echo a; echo b
 </strong>a
 b
 </code></pre>
 
 This becomes more powerful when introducing conditions. Programs all return an exit code, which is supposed to be 0 on success, and anything else on failure. Using the `&&` syntax you can run the second command only if the first was successful.&#x20;
 
-<pre class="language-shell-session"><code class="lang-shell-session"><strong>$ base64 file.txt &#x26;&#x26; echo "Success!"
+<pre class="language-shellscript"><code class="lang-shellscript"><strong>$ base64 file.txt &#x26;&#x26; echo "Success!"
 </strong>SGVsbG8sIHdvcmxkIQo=
 Success!
 <strong>$ base64 wrong.txt &#x26;&#x26; echo "Success!"
@@ -44,7 +44,7 @@ Success!
 
 The opposite of this is the `||` syntax. It only runs if the first command was _u&#x6E;_&#x73;uccessful.&#x20;
 
-<pre class="language-shell-session"><code class="lang-shell-session"><strong>$ base64 file.txt || echo "Error!"
+<pre class="language-shellscript"><code class="lang-shellscript"><strong>$ base64 file.txt || echo "Error!"
 </strong>SGVsbG8sIHdvcmxkIQo=
 <strong>$ base64 wrong.txt || echo "Error!"
 </strong>base64: wrong.txt: No such file or directory
@@ -53,7 +53,7 @@ Error!
 
 The most powerful operator in bash is the `|` pipe operator. It allows you to chain commands together, by putting the first command's STDOUT into the second command's STDIN. Many tools support input from STDIN in some way to allow this chaining of commands:
 
-<pre class="language-shell-session"><code class="lang-shell-session"><strong>$ seq 1 5 | sed s/3/THREE/
+<pre class="language-shellscript"><code class="lang-shellscript"><strong>$ seq 1 5 | sed s/3/THREE/
 </strong>1
 2
 THREE
@@ -67,7 +67,7 @@ THREE
 
 Sometimes you want to perform some action on multiple files with a certain pattern. If you want to run a command on every file in a certain directory, for example, wildcards are a really useful option. Here is an example:
 
-<pre class="language-shell-session"><code class="lang-shell-session"><strong>$ ls
+<pre class="language-shellscript"><code class="lang-shellscript"><strong>$ ls
 </strong>first  second  third
 <strong>$ file first second third
 </strong>first:  empty
@@ -98,12 +98,12 @@ Environment variables are like temporary variables you can set to influence comm
 You can export a variable in the current session using the `export` command:
 
 ```shell-session
-$ export SOMETHING="text"
+export SOMETHING="text"
 ```
 
 Then you can refer to that variable later in a future command:
 
-<pre class="language-shell-session"><code class="lang-shell-session"><strong>$ echo "$SOMETHING"
+<pre class="language-shellscript"><code class="lang-shellscript"><strong>$ echo "$SOMETHING"
 </strong>text
 <strong>$ echo "before${SOMETHING}after"
 </strong>beforetextafter
@@ -114,7 +114,7 @@ Then you can refer to that variable later in a future command:
 
 If you want to set a variable for a single command once, and not for the whole session, you can simply prepend the export syntax to the command:
 
-<pre class="language-shell-session"><code class="lang-shell-session"><strong>$ SOMETHING="text" env | grep SOMETHING
+<pre class="language-shellscript"><code class="lang-shellscript"><strong>$ SOMETHING="text" env | grep SOMETHING
 </strong>SOMETHING=text
 </code></pre>
 
@@ -124,7 +124,7 @@ There are a few different ways to execute commands, and put the output of those 
 
 To simply replace an argument with the literal output of a command, you can surround it with ` `` ` backticks, or the equivalent `$()`:
 
-<pre class="language-shell-session"><code class="lang-shell-session"><strong>$ echo `seq 1 10`
+<pre class="language-shellscript"><code class="lang-shellscript"><strong>$ echo `seq 1 10`
 </strong>1 2 3 4 5 6 7 8 9 10
 <strong>$ echo $(seq 1 10)
 </strong>1 2 3 4 5 6 7 8 9 10
@@ -132,7 +132,7 @@ To simply replace an argument with the literal output of a command, you can surr
 
 Another less common syntax is using `<()`. This replaces the argument with a temporary **path** to the output. It is very useful for commands that expect a filename as an argument, like so:
 
-<pre class="language-shell-session"><code class="lang-shell-session"><strong>$ echo &#x3C;(seq 1 5) &#x3C;(seq 6 10)
+<pre class="language-shellscript"><code class="lang-shellscript"><strong>$ echo &#x3C;(seq 1 5) &#x3C;(seq 6 10)
 </strong>/dev/fd/63 /dev/fd/62
 <strong>$ cat &#x3C;(seq 1 5) &#x3C;(seq 6 10)
 </strong>1
@@ -160,7 +160,7 @@ $ > new.txt
 {% hint style="warning" %}
 **Warning**: This will replace the file's contents if it already exists. To append data to the output file, you can use `>>`:
 
-<pre class="language-shell-session"><code class="lang-shell-session"><strong>$ echo "new line" >> file.txt
+<pre class="language-shellscript"><code class="lang-shellscript"><strong>$ echo "new line" >> file.txt
 </strong><strong>$ cat file.txt
 </strong>Hello, world
 new line
@@ -172,12 +172,12 @@ new line
 A less common way to read a file as STDIN to a command is by using `<`. It is equivalent to piping `cat [file] |` to the command.&#x20;
 
 ```shell-session
-$ ./program < input.txt
+./program < input.txt
 ```
 
 Another useful trick to specify a string on the command line, to pass as STDIN to a command is using `<<<`:
 
-<pre class="language-shell-session"><code class="lang-shell-session"><strong>$ base64 &#x3C;&#x3C;&#x3C; 'Hello, world!'
+<pre class="language-shellscript"><code class="lang-shellscript"><strong>$ base64 &#x3C;&#x3C;&#x3C; 'Hello, world!'
 </strong>SGVsbG8sIHdvcmxkIQo=
 <strong>$ echo 'Hello, world!' | base64  # Equivalent
 </strong>SGVsbG8sIHdvcmxkIQo=
@@ -193,8 +193,8 @@ One is that you can specify a specific file descriptor of where the file should 
 
 {% code title="[n]<file" %}
 ```shell-session
-$ ./program 3< /path/to/file    # Open file at FD 3
-$ ./program 3< /path/to/dir/    # Open directory at FD 3
+./program 3< /path/to/file    # Open file at FD 3
+./program 3< /path/to/dir/    # Open directory at FD 3
 ```
 {% endcode %}
 
@@ -215,7 +215,7 @@ An ASCII table with control characters
 Use `echo -e` to escape certain untypable characters, like Ctrl+C, or [ansi-escape-codes.md](../other/ansi-escape-codes.md "mention"):
 
 ```shell-session
-$ echo -e "\x03"  # Ctrl+C
+echo -e "\x03"  # Ctrl+C
 ```
 
 ## Filter Bypass

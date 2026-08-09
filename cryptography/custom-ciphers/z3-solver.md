@@ -9,7 +9,7 @@ description: The Z3 Theorem Prover can automatically solve puzzles in Python
 The Z3 Theorem Prover is a Python library that can automatically solve puzzles you give it in code.&#x20;
 
 ```shell-session
-$ pip install z3-solver
+pip install z3-solver
 ```
 
 The idea is that you define Z3 variables and perform certain operations on them. Then you can add constraints to the solver and lets it fulfill those constraints. To learn using Z3 I highly suggest looking up some random puzzles and trying to solve them with Z3. There are lots of useful functions in Z3 to try out.&#x20;
@@ -187,7 +187,7 @@ Here it finds the edge case where `n` is negative enough that the multiplication
 
 The tool can be installed and run easily from the command line:
 
-<pre class="language-shell-session"><code class="lang-shell-session"><strong>$ python3 -m pip install crosshair-tool
+<pre class="language-shellscript"><code class="lang-shellscript"><strong>$ python3 -m pip install crosshair-tool
 </strong>...
 <strong>$ crosshair check main.py
 </strong>error: false when calling make_bigger(-10) (which returns -10)
@@ -196,7 +196,7 @@ The tool can be installed and run easily from the command line:
 {% hint style="warning" %}
 The `check` command has a fairly small default timeout per condition, but it can be **increased** by setting the `--per_condition_timeout` argument:
 
-<pre class="language-shell-session"><code class="lang-shell-session"><strong>$ crosshair check test.py --per_condition_timeout 999999
+<pre class="language-shellscript"><code class="lang-shellscript"><strong>crosshair check test.py --per_condition_timeout 999999
 </strong></code></pre>
 {% endhint %}
 
@@ -215,7 +215,7 @@ def version2(s: str) -> bool:
         return False
 ```
 
-<pre class="language-shell-session"><code class="lang-shell-session"><strong>$ crosshair diffbehavior test.version1 test.version2
+<pre class="language-shellscript"><code class="lang-shellscript"><strong>$ crosshair diffbehavior test.version1 test.version2
 </strong>Given: (s='z\x00\x00'),
   test.version1 : returns False
   test.version2 : returns None
@@ -270,7 +270,7 @@ def is_email(s: str):
 ```
 {% endcode %}
 
-<pre class="language-shell-session"><code class="lang-shell-session"><strong>$ crosshair check main.py --per_condition_timeout 999999
+<pre class="language-shellscript"><code class="lang-shellscript"><strong>$ crosshair check main.py --per_condition_timeout 999999
 </strong>error: false when calling is_email('"&#x3C;"@0.0') (which returns True)
 </code></pre>
 
@@ -288,7 +288,7 @@ def test(s: str) -> bool:
 ```
 {% endcode %}
 
-<pre class="language-shell-session"><code class="lang-shell-session"><strong>$ crosshair check main.py --per_condition_timeout 999999
+<pre class="language-shellscript"><code class="lang-shellscript"><strong>$ crosshair check main.py --per_condition_timeout 999999
 </strong>error: false when calling is_email('?@[&#x3C;]') (which returns True)
 </code></pre>
 
@@ -303,7 +303,7 @@ def multiline(s: str) -> bool:
     return bool(re.match("^a(b|c)d$", s, re.MULTILINE))
 ```
 
-<pre class="language-shell-session"><code class="lang-shell-session"><strong>$ crosshair check main.py --per_condition_timeout 999999
+<pre class="language-shellscript"><code class="lang-shellscript"><strong>$ crosshair check main.py --per_condition_timeout 999999
 </strong>error: false when calling multiline('abd\n&#x3C;') (which returns True)
 </code></pre>
 
@@ -317,6 +317,6 @@ def challenge(s: str) -> bool:
     return bool(re.match("(?:(?=[^\u6e0d-\u8ffb])[\x66]){0}?(?:(?=[^\u2f60-\u4bb9])[\x66]){0}?(?:(?=[^\ufcb8-\ufcc1])[\x75]){0}?(?:(?=[^\u7f87-\u99aa])[\x61]){0}?(?:(?=[^\u05c7-\ubcf7])[\x49]){1}?(?:(?=[^\ufa88-\ufc28])[\x65]){0}?(?:(?=[^\u9a98-\uc554])[\x76]){0}?(?:(?=[^\uf84d-\ufdd6])[\x70]){0}?(?:(?=[^\uf5e0-\uf711])[\x6e]){0}?(?:(?=[^\ufa45-\ufbeb])[\x61]){1}?(?:(?=[^\uf0ca-\uf28f])[\x73]){0}?(?:(?=[^\ue189-\uf7cb])[\x7a]){0}?(?:(?=[^\u2998-\u7c8b])[\x70]){0}?(?:(?=[^\u5fa8-\ufbb6])[\x6c]){0}?(?:(?=[^\ufef9-\uffa6])[\x4d]){1}?(?:(?=[^\ub312-\ueb5f])[\x6d]){0}?(?:(?=[^\u32bc-\ue435])[\x6d]){0}?(?:(?=[^\u45b2-\u736c])[\x6e]){0}?(?:(?=[^\u372d-\u96b1])[\x71]){0}?(?:(?=[^\ubeac-\uca7e])[\x74]){0}?(?:(?=[^\u9207-\ua598])[\x61]){1}?(?:(?=[^\ua32a-\uc32e])[\x63]){0}?(?:(?=[^\u10e2-\ufc58])[\x66]){0}?(?:(?=[^\ua3ff-\uc711])[\x7a]){0}?(?:(?=[^\u32b6-\u5fca])[\x77]){0}?(?:(?=[^\u3942-\ue7d8])[\x6d]){0}?(?:(?=[^\ud2dc-\uf3d7])[\x4d]){1}?(?:(?=[^\u7881-\ub2aa])[\x71]){0}?(?:(?=[^\u3173-\ub6b8])[\x74]){0}?(?:(?=[^\ua582-\ue3e7])[\x63]){0}?(?:(?=[^\u1f30-\u4a71])[\x7a]){0}?(?:(?=[^\ue799-\uf0ce])[\x65]){0}?(?:(?=[^\u6618-\u96f4])[\x64]){0}?(?:(?=[^\uc2dd-\uc3d3])[\x71]){0}?(?:(?=[^\ud05b-\ue4fc])[\x65]){0}?(?:(?=[^\udf4b-\ueec5])[\x61]){1}?(?:(?=[^\ue2aa-\uf6f6])[\x72]){0}?(?:(?=[^\u4da9-\uc4d6])[\x6e]){0}?(?:(?=[^\u7e7b-\ubb07])[\x69]){0}?(?:(?=[^\uc718-\uff10])[\x6d]){0}?(?:(?=[^\u6c84-\uac27])[\x6c]){1}?(?:(?=[^\ua4a0-\uf819])[\x66]){0}?(?:(?=[^\ue594-\uee75])[\x63]){0}?(?:(?=[^\uf8ca-\ufb79])[\x66]){0}?(?:(?=[^\u51a2-\u5817])[\x7a]){0}?(?:(?=[^\ucfd8-\uea6a])[\x6f]){0}?(?:(?=[^\u3118-\ud5d2])[\x6d]){0}?(?:(?=[^\uec3e-\ufdfd])[\x6f]){0}?(?:(?=[^\u0fb9-\u8106])[\x4c]){1}?(?:(?=[^\ud516-\udca6])[\x6f]){0}?(?:(?=[^\u24a3-\u8174])[\x6a]){0}?(?:(?=[^\u6110-\ueacf])[\x6b]){0}?(?:(?=[^\uf3be-\uf70f])[\x63]){0}?(?:(?=[^\u863c-\uedd6])[\x6b]){0}?(?:(?=[^\u1918-\ued3b])[\x70]){0}?(?:(?=[^\uccde-\udf61])[\x7a]){0}?(?:(?=[^\ub02e-\ue007])[\x61]){1}?(?:(?=[^\ue823-\uf2b1])[\x72]){0}?(?:(?=[^\u3493-\ub3d4])[\x74]){0}?(?:(?=[^\ue507-\ufc8a])[\x70]){0}?(?:(?=[^\ue249-\uf8b6])[\x72]){0}?(?:(?=[^\u9eb1-\ue0ed])[\x6e]){0}?(?:(?=[^\u8a39-\uefa3])[\x72]){1}?(?:(?=[^\u998b-\u9d4d])[\x74]){0}?(?:(?=[^\uf87c-\ufcd2])[\x72]){0}?(?:(?=[^\u4054-\u5fc4])[\x67]){0}?(?:(?=[^\ufbc4-\ufe79])[\x62]){0}?(?:(?=[^\uf57f-\uf6a1])[\x6c]){0}?(?:(?=[^\u5030-\u64bc])[\x6c]){0}?(?:(?=[^\u2371-\u4ee7])[\x44]){1}?(?:(?=[^\ud132-\ue943])[\x71]){0}?(?:(?=[^\ubef9-\uea29])[\x79]){0}?(?:(?=[^\ub7fa-\ubfa1])[\x69]){0}?(?:(?=[^\u71ce-\u8b83])[\x70]){0}?(?:(?=[^\u691a-\u7279])[\x6a]){0}?(?:(?=[^\u9d53-\ub24b])[\x21]){1}?(?:(?=[^\ud30d-\uf213])[\x72]){0}?(?:(?=[^\u40c2-\udd0b])[\x78]){0}?(?:(?=[^\u94a0-\ud814])[\x6a]){0}?(?:(?=[^\u3fe0-\u91c7])[\x66]){0}?(?:(?=[^\u61db-\ud519])[\x62]){0}?", s))
 ```
 
-<pre class="language-shell-session"><code class="lang-shell-session"><strong>$ crosshair check main.py --per_condition_timeout 999999
+<pre class="language-shellscript"><code class="lang-shellscript"><strong>$ crosshair check main.py --per_condition_timeout 999999
 </strong>error: false when calling challenge('IaMaMalLarD!') (which returns True)
 </code></pre>

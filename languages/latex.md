@@ -56,7 +56,7 @@ Hello, world!
 ```
 {% endcode %}
 
-<pre class="language-shell-session"><code class="lang-shell-session"><strong>$ pdflatex file.tex
+<pre class="language-shellscript"><code class="lang-shellscript"><strong>$ pdflatex file.tex
 </strong>...
 Output written on file.pdf (1 page, 9784 bytes)
 </code></pre>

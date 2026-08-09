@@ -15,7 +15,7 @@ Feroxbuster: A fast, simple, recursive content discovery tool written in Rust
 {% endembed %}
 
 ```shell-session
-$ feroxbuster -u http://example.com
+feroxbuster -u http://example.com
 ```
 
 For **more control** over your scan, `ffuf` is a great choice. It allows you to easily create your own rules for exactly how the website should be fuzzed, like _where_ inputs are placed, _what_ is put there, and _how_ a good response is defined.
@@ -26,7 +26,7 @@ Highly customizable web fuzzer that is fast and simple to use
 
 Check out [FFUF.me](http://ffuf.me/) for a **great tutorial** on how to use various options in the tool.
 
-<pre class="language-shell-session" data-title="Examples" data-overflow="wrap"><code class="lang-shell-session"># # Simplest example, using a wordlist at the start of a path and auto-calibrating
+<pre class="language-shellscript" data-title="Examples" data-overflow="wrap"><code class="lang-shellscript"># # Simplest example, using a wordlist at the start of a path and auto-calibrating
 <strong>$ ffuf -u http://example.com/FUZZ -w common.txt -ac
 </strong># # Probe for unknown virtual hosts on a domain by changing the Host header
 <strong>$ ffuf -u http://example.com/ -H 'Host: FUZZ.example.com' -w subdomains.txt
@@ -46,11 +46,11 @@ Check out [FFUF.me](http://ffuf.me/) for a **great tutorial** on how to use vari
 {% hint style="info" %}
 There is also a `ffuf` module in my [default ](https://github.com/JorianWoltjer/default)tool!
 
-<pre class="language-shell-session"><code class="lang-shell-session"><strong>$ default ffuf content http://example.com/
-</strong><strong>$ default ffuf param http://example.com/page
-</strong><strong>$ default ffuf vhost example.com
+<pre class="language-shellscript"><code class="lang-shellscript"><strong>default ffuf content http://example.com/
+</strong><strong>default ffuf param http://example.com/page
+</strong><strong>default ffuf vhost example.com
 </strong>
-<strong>$ default ffuf auto example.com  # An attempt at combining content and vhost
+<strong>default ffuf auto example.com  # An attempt at combining content and vhost
 </strong></code></pre>
 {% endhint %}
 

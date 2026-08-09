@@ -55,7 +55,7 @@ print_r($matches);  // array(1) {[0] => string(6) "abbbbc"}
 
 To search through files or command output with these regular expressions, you can use [grep.md](../forensics/grep.md "mention") which supports advanced regular expressions using the `-P` option (and use `'` single quotes to avoid escaping issues).&#x20;
 
-<pre class="language-shell-session"><code class="lang-shell-session"><strong>$ grep -P 'ab+c' /etc/passwd
+<pre class="language-shellscript"><code class="lang-shellscript"><strong>$ grep -P 'ab+c' /etc/passwd
 </strong>abbbbc:1000:1000:,,,:/home/abbbbc:/bin/bash
 </code></pre>
 

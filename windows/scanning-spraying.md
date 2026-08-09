@@ -33,7 +33,7 @@ smbclient -L //$IP -U guest%    # 'guest' username and empty password
 ldapsearch -h $IP 389 -x -s base -b '' "(objectClass=*)" "*" +
 ```
 
-<pre class="language-shell-session"><code class="lang-shell-session"># # FTP (port 21)
+<pre class="language-shellscript"><code class="lang-shellscript"># # FTP (port 21)
 <strong>$ ftp $IP
 </strong>220 Rebex FTP Server ready.
 <strong>Name ($IP:user): anonymous
@@ -87,7 +87,7 @@ List of 6781 english first names ordered so the most common are first
 
 When you have valid domain credentials, a simpler option than brute-force is to simply query LDAP (port 389) on the domain controller, to make sure you have all existing users:
 
-<pre class="language-shell-session"><code class="lang-shell-session"><strong>$ nxc ldap $DC -u $USERNAME -p $PASSWORD --users
+<pre class="language-shellscript"><code class="lang-shellscript"><strong>$ nxc ldap $DC -u $USERNAME -p $PASSWORD --users
 </strong>...
 LDAP    $DC     389    DC01       Administrator     Built-in account for administering the computer/domain
 LDAP    $DC     389    DC01       Guest             Built-in account for guest access to the computer/domain
@@ -123,7 +123,7 @@ Length of password history maintained:                24
 
 You can see this behavior in action in the following example:
 
-<pre class="language-shell-session" data-title="Account Lockout Example"><code class="lang-shell-session"><strong>$ nxc smb $IP -u $USERNAME -p /list/rockyou.txt
+<pre class="language-shellscript" data-title="Account Lockout Example"><code class="lang-shellscript"><strong>$ nxc smb $IP -u $USERNAME -p /list/rockyou.txt
 </strong>SMB   $IP   445    DC01     [-] $DOMAIN\$USERNAME:123456    STATUS_LOGON_FAILURE
 SMB   $IP   445    DC01     [-] $DOMAIN\$USERNAME:12345     STATUS_LOGON_FAILURE
 SMB   $IP   445    DC01     [-] $DOMAIN\$USERNAME:123456789 STATUS_LOGON_FAILURE
@@ -258,7 +258,7 @@ Some various network protocols that you can gain information from, like users or
 
 SMB (Server Message Block) is a protocol used mainly for sharing files on a local network. One server has multiple _shares_ that contain a filesystem with directories and files. List shares on a server using `smbclient -L` and then connect to any one of them to read/write files:
 
-<pre class="language-bash"><code class="lang-bash"><strong>smbclient -L //10.10.10.10 -U $USERNAME --password $PASSWORD
+<pre class="language-bash"><code class="lang-shellscript"><strong>smbclient -L //10.10.10.10 -U $USERNAME --password $PASSWORD
 </strong># Alternative using nxc:
 <strong>nxc smb 10.10.10.10 -u $USERNAME -p $PASSWORD --shares
 </strong></code></pre>
@@ -266,7 +266,7 @@ SMB (Server Message Block) is a protocol used mainly for sharing files on a loca
 Then when you have found a share, you can use commands like `ls` and `cd` to traverse the filesystem, and `get <FILENAME>` to download anything. If you have write permissions, the `put` command also lets you upload files.\
 To download all files recursively and look at them locally, use the following 4 commands:
 
-<pre class="language-shell-session"><code class="lang-shell-session">$ mkdir smb &#x26;&#x26; cd smb
+<pre class="language-shellscript"><code class="lang-shellscript">$ mkdir smb &#x26;&#x26; cd smb
 $ smbclient //10.10.10.10/share -U $USERNAME --password $PASSWORD
 <strong>mask ""
 </strong><strong>recurse ON
@@ -277,7 +277,7 @@ $ smbclient //10.10.10.10/share -U $USERNAME --password $PASSWORD
 {% hint style="info" %}
 By passing `--pw-nt-hash` instead of `--password`, you can specify an NTLM hash for the user to perform pass-the-hash:
 
-<pre class="language-bash"><code class="lang-bash"><strong>smbclient //10.10.10.10/share -U $USERNAME --pw-nt-hash $NTLM_HASH
+<pre class="language-bash"><code class="lang-shellscript"><strong>smbclient //10.10.10.10/share -U $USERNAME --pw-nt-hash $NTLM_HASH
 </strong></code></pre>
 {% endhint %}
 

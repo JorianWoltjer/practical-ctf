@@ -14,7 +14,7 @@ Wireshark is a GUI tool to analyze network packet captures. You can open `.pcap`
 
 You can capture packets in Linux using `tcpdump`:
 
-<pre class="language-shell-session"><code class="lang-shell-session"><strong>$ sudo tcpdump -w capture.pcap  # Use Ctrl+C to stop
+<pre class="language-shellscript"><code class="lang-shellscript"><strong>$ sudo tcpdump -w capture.pcap  # Use Ctrl+C to stop
 </strong>tcpdump: listening on eth0, link-type EN10MB (Ethernet), capture size 262144 bytes
 ^C
 42 packet received by filter
@@ -206,17 +206,17 @@ This is often done using Base32, an encoding that encodes any bytes to a longer 
 To filter and find all domain names you can use the [#tshark](wireshark.md#tshark "mention") command-line program. With `-r` you can specify a file, then a display filter with `-Y`, and finally with `-T fields` and `-e` you can select specific fields to display:
 
 ```shell-session
-$ tshark -r capture.pcap -Y 'dns' -T fields -e dns.qry.name > names.txt
+tshark -r capture.pcap -Y 'dns' -T fields -e dns.qry.name > names.txt
 ```
 
 Then you have all the DNS requests that were done in the capture. You can manually filter out the requests that look like DNS exfiltration ([grep.md](grep.md "mention") can help). And then decode them from Base32 to get the data (or whatever encoding/encryption the malware used).
 
 {% code title="Example" %}
 ```shell-session
-$ sed -n '1~2!p' names.txt  # Remove every other line, if every request is doubled
-$ sed s/.example.com//g names.txt  # Remove rest of name at the end
-$ base32 -d names.txt  # Decode from base32
-$ xxd -r -p names.txt  # Decode from hex
+sed -n '1~2!p' names.txt  # Remove every other line, if every request is doubled
+sed s/.example.com//g names.txt  # Remove rest of name at the end
+base32 -d names.txt  # Decode from base32
+xxd -r -p names.txt  # Decode from hex
 ```
 {% endcode %}
 
@@ -227,7 +227,7 @@ An attacker may also want to send commands/code to the victim to execute. It is 
 Similarly to the [#data-exfiltration](wireshark.md#data-exfiltration "mention"), we can use [#tshark](wireshark.md#tshark "mention") to extract all the TXT records from the capture. This time with the `dns.txt` field:
 
 ```shell-session
-$ tshark -r capture.pcap -Y 'dns' -T fields -e dns.txt
+tshark -r capture.pcap -Y 'dns' -T fields -e dns.txt
 ```
 
 ### USB Keystrokes
@@ -240,13 +240,13 @@ You can extract the raw data using [#tshark](wireshark.md#tshark "mention"):
 
 {% code overflow="wrap" %}
 ```shell-session
-$ tshark -r capture.pcap -Y 'usb.capdata && usb.data_len == 8' -T fields -e usb.capdata | sed 's/../:&/g2' > keystrokes.txt
+tshark -r capture.pcap -Y 'usb.capdata && usb.data_len == 8' -T fields -e usb.capdata | sed 's/../:&/g2' > keystrokes.txt
 ```
 {% endcode %}
 
 Then you have the data in `keystrokes.txt`, and you can use a tool like [ctf-usb-keyboard-parser](https://github.com/carlospolop-forks/ctf-usb-keyboard-parser) to decode the keystrokes to text.
 
-<pre class="language-shell-session"><code class="lang-shell-session"><strong>$ git clone https://github.com/carlospolop-forks/ctf-usb-keyboard-parser.git
+<pre class="language-shellscript"><code class="lang-shellscript"><strong>$ git clone https://github.com/carlospolop-forks/ctf-usb-keyboard-parser.git
 </strong><strong>$ ./ctf-usb-keyboard-parser/usbkeyboard.py keystrokes.txt
 </strong>Hekk⌫⌫llo, world!
 </code></pre>
@@ -265,7 +265,7 @@ Filter: `modbus`
 
 These registers can contain numbers from 0-65535, and can be queried (function codes 3 & 4). The response may contain interesting values to look at. You can use [#tshark](wireshark.md#tshark "mention") to extract the **holding register** numbers and values (change `func_code` to `4` for input registers):
 
-<pre class="language-shell-session"><code class="lang-shell-session"><strong>$ tshark -r modbus.pcapng -Y 'modbus.func_code==3 &#x26;&#x26; modbus.regnum16' -T fields -E separator=: -e modbus.regnum16 -e modbus.regval_uint16
+<pre class="language-shellscript"><code class="lang-shellscript"><strong>$ tshark -r modbus.pcapng -Y 'modbus.func_code==3 &#x26;&#x26; modbus.regnum16' -T fields -E separator=: -e modbus.regnum16 -e modbus.regval_uint16
 </strong>100:72
 101:101
 102:108

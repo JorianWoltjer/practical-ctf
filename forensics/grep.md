@@ -9,14 +9,14 @@ description: Search for text inside of files
 Grep is a really useful tool for quickly finding what you're looking for. If you know a file somewhere has some content, or just want to find all files with a certain pattern in them, Grep is the perfect tool for the job. It's written in C and highly optimized, meaning you can quickly search through lots of files.&#x20;
 
 ```shell-session
-$ grep [OPTIONS...] PATTERNS [FILES...]
+grep [OPTIONS...] PATTERNS [FILES...]
 ```
 
 * `OPTIONS` can be any flags to change the way the search works, or matches are displayed
 * `PATTERNS` are a string containing one or more patterns to search for, separated by newline characters (`\n`). To put a newline character in an argument you can use the `$'first\nsecond'` syntax
 * `FILES` are the files to search through for the `PATTERNS`. If not specified, it will read from standard input (piping into grep). If in recursive mode with -r, it will default to the current directory but can be any directory
 
-<pre class="language-shell-session" data-title="Simple example"><code class="lang-shell-session"><strong>$ grep something file.txt
+<pre class="language-shellscript" data-title="Simple example"><code class="lang-shellscript"><strong>$ grep something file.txt
 </strong>And here is something.
 </code></pre>
 

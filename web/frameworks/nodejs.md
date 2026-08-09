@@ -37,7 +37,7 @@ description: The backend for running JavaScript as a server or application
 Similar to [sqlmap](https://github.com/sqlmapproject/sqlmap), there is [tplmap](https://github.com/epinna/tplmap) which aims to automate template injections by testing various templating engines, as many exist for NodeJS. Here is a simple example:
 
 ```shell-session
-$ python2 tplmap.py -u http://localhost:3000/?name=john
+python2 tplmap.py -u http://localhost:3000/?name=john
 ```
 
 The tool also allows you to exploit the injection using arguments such as `--os-shell`. \

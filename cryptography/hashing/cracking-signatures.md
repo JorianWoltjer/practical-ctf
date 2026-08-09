@@ -37,7 +37,7 @@ eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4
 
 Hashcat has a special JWT mode (`-m 16500`) that automatically extracts the payload and signature to create a simple HMAC input/output which can run at very high speeds (`~500 MH/s` on my laptop). It even auto-detects this mode for us, meaning we only need to provide the hash and how passwords should be generated:
 
-<pre class="language-shell-session" data-overflow="wrap"><code class="lang-shell-session"><strong>$ hashcat eyJhbGciOiJIUzI1NiIsInR5cC...zWXcXNrz0ogtVhfEd2o /list/rockyou.txt
+<pre class="language-shellscript" data-overflow="wrap"><code class="lang-shellscript"><strong>$ hashcat eyJhbGciOiJIUzI1NiIsInR5cC...zWXcXNrz0ogtVhfEd2o /list/rockyou.txt
 </strong>
 hashcat starting in autodetect mode
 16500 | JWT (JSON Web Token) | Network Protocol
@@ -75,7 +75,7 @@ The `header` and `payload` are both urlsafe-Base64 encoded, and joined together 
 
 Inside the JWT, the header and payload are already put in the right format, being the part before the second period (`eyJhbGciOiAiTUQ1X0hNQUMifQ.eyJ1c2VybmFtZSI6ICJqMHIxYW4ifQ`). Then the last part is the signature, meaning the result of the HMAC function. It is Base64 encoded while hashcat expects it as **hex** like a regular hash. This means we just have to convert this last part to hex to get a string it understands:
 
-<pre class="language-shell-session"><code class="lang-shell-session"><strong>$ echo yKcA62pVJ8Pij7SajzE8nw | base64 -d | xxd -p
+<pre class="language-shellscript"><code class="lang-shellscript"><strong>$ echo yKcA62pVJ8Pij7SajzE8nw | base64 -d | xxd -p
 </strong>c8a700eb6a5527c3e28fb49a8f313c9f
 </code></pre>
 
@@ -88,7 +88,7 @@ c8a700eb6a5527c3e28fb49a8f313c9f:eyJhbGciOiAiTUQ1X0hNQUMifQ.eyJ1c2VybmFtZSI6ICJq
 
 Then we simply use the raw HMAC-MD5 (`-m 50`) mode in hashcat to crack the secret like before:
 
-<pre class="language-shell-session"><code class="lang-shell-session"><strong>$ hashcat -m 50 hash2.txt /list/rockyou.txt
+<pre class="language-shellscript"><code class="lang-shellscript"><strong>$ hashcat -m 50 hash2.txt /list/rockyou.txt
 </strong>...
 c8a700eb6a5527c3e28fb49a8f313c9f:eyJhbGciOiA...IxYW4ifQ:secret
 </code></pre>
@@ -172,7 +172,7 @@ Knowing this we can easily create a hashcat hash in this format (note that `sess
 
 Finally, we can use the HMAC-SHA1 mode (`-m 150`) to crack it:
 
-<pre class="language-shell-session"><code class="lang-shell-session"><strong>$ hashcat -m 150 hash.txt /list/rockyou.txt
+<pre class="language-shellscript"><code class="lang-shellscript"><strong>$ hashcat -m 150 hash.txt /list/rockyou.txt
 </strong>...
 78e46c59578c0ec18644da7e40afac6f31e9f1ab:session=eyJ1c2VybmFtZSI6ICJqMHIxYW4ifQ:secret
 </code></pre>

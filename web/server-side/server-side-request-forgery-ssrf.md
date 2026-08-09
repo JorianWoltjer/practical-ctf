@@ -599,7 +599,7 @@ For PDFs specifically, there are features that intentionally attach files via HT
 
 After getting the PDF, look for attached files with `pdfdetach`:
 
-<pre class="language-bash" data-title="Extracting attachments from PDF" data-overflow="wrap"><code class="lang-bash"><strong>$ pdfdetach -list output.pdf
+<pre class="language-bash" data-title="Extracting attachments from PDF" data-overflow="wrap"><code class="lang-shellscript"><strong>$ pdfdetach -list output.pdf
 </strong>1 embedded files
 1: passwd
 <strong>$ pdfdetach -saveall output.pdf

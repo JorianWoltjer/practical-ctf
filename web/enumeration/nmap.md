@@ -29,7 +29,7 @@ Some useful options include (see `man nmap` and [docs ](https://nmap.org/book/ma
   * `-vv`: Verbose output while scan is running, seeing open ports before completion
   * `10.10.10.0/24`: Subnets in target field
 
-<pre class="language-bash" data-title="Examples" data-overflow="wrap"><code class="lang-bash"># Scan all TCP ports with all enumeration options, disabling unnecessary features
+<pre class="language-bash" data-title="Examples" data-overflow="wrap"><code class="lang-shellscript"># Scan all TCP ports with all enumeration options, disabling unnecessary features
 <strong>sudo nmap -sV -O -sC -Pn -n -sS -T4 -oN nmap.txt -p- -vv 10.10.10.10
 </strong># Scan top 100 UDP ports relatively quickly with enumeration
 <strong>sudo nmap -Pn -n -sV -sC -O -vv -oN nmap-udp.txt --top-ports 100 -sU --version-intensity 0 -T4 10.10.10.10

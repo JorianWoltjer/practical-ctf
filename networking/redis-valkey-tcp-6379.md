@@ -71,7 +71,7 @@ Then with `redis-cli` locally you can view all data, and using `MONITOR` even in
 
 We will trigger some commands on the server that will try to send a key and value to our new server. Try it with the `key1` payload shown above, and the callback with content should appear:
 
-<pre class="language-sh"><code class="lang-sh">> MONITOR
+<pre class="language-sh"><code class="lang-shellscript">> MONITOR
 1694377609.839835 [0 127.0.0.1:60688] "SELECT" "0"
 <strong>1694377609.839844 [0 127.0.0.1:60688] "RESTORE" "key1" "0" "\x00\x04test\x0b\x00\xe8O\x12\xd3\x91nY\xcc"
 </strong>> GET key1

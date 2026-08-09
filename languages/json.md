@@ -145,7 +145,7 @@ Manual for the jq syntax
 
 There are two main ways to get some JSON data into `jq`. You can either specify a file to read the data from or pipe data into `jq` with the `|` in bash (in this example `.` matches everything):
 
-<pre class="language-shell-session"><code class="lang-shell-session"><strong>$ jq [FILTER] [FILES...]
+<pre class="language-shellscript"><code class="lang-shellscript"><strong>$ jq [FILTER] [FILES...]
 </strong><strong>$ jq . data.json  # Read from file
 </strong><strong>$ echo '{"hello":"world"}' | jq .  # Read from STDIN
 </strong>{
@@ -157,7 +157,7 @@ There are two main ways to get some JSON data into `jq`. You can either specify 
 
 * `-r`: Raw output, shows strings in the output as raw text without the surrounding `"` quotes. Useful when passing output to other tools that need simple newline separated values.&#x20;
 
-<pre class="language-shell-session"><code class="lang-shell-session"><strong>$ echo '[{"some": "thing"}, {"some": "other"}]' | jq .[].some
+<pre class="language-shellscript"><code class="lang-shellscript"><strong>$ echo '[{"some": "thing"}, {"some": "other"}]' | jq .[].some
 </strong>"thing"
 "other"
 <strong>$ echo '[{"some": "thing"}, {"some": "other"}]' | jq -r .[].some
