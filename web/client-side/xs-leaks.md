@@ -106,6 +106,14 @@ setTimeout(() => {
 ```
 {% endcode %}
 
+***
+
+To go one step further, you can even count the number of frames **as they load in**. By proving very quickly, you can graph the loading sequence of a successful vs. unsuccessful URL. This can disclose an intermediate difference even if the final count is the same.
+
+{% embed url="https://lyra.horse/tools/frame-counter/" %}
+Tool to graph frame count over time for 2 URLs compared
+{% endembed %}
+
 ### [Server-side redirect length](https://xsleaks.dev/docs/attacks/navigations/#inflation-client-side-errors)
 
 If you are server-side redirected to 2 different length URLs depending on if the search was successful or not, this is detectable using the [Max URL Length](https://chromium.googlesource.com/chromium/src/+/main/docs/security/url_display_guidelines/url_display_guidelines.md#url-length). If it exceeds 2MB (2097152 characters), the browser will show a failure page at `about:blank#blocked` which is same-origin with the initiator.
@@ -121,7 +129,7 @@ if (str_contains($secret, $_GET["q"])) {
 ```
 {% endcode %}
 
-This is vulnerable because we can _pad_ the length of the URL with a hash fragment (`#`), which are kept across server-side redirects. You have to calculate the amount of padding required to make the shortest of the 2 options barely go through, while the longest gets blocked for going over the limit.&#x20;
+This is vulnerable because we can _pad_ the length of the URL with a hash fragment (`#`), which are kept across server-side redirects. You have to calculate the amount of padding required to make the shortest of the 2 options barely go through, while the longest gets blocked for going over the limit.
 
 In the above example, `/true` is shorter than `/false`. Then after 2 seconds, we check if it's still same-origin or if it successfully went cross-origin.
 
@@ -408,8 +416,6 @@ This was solved by pre-loading the images, which may be possible in your situati
 
 ## Protections
 
-
-
 ### Cross-Origin-Opener-Policy (COOP)
 
 The [`Cross-Origin-Opener-Policy:`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cross-Origin-Opener-Policy) response header is a more modern addition to browser, and is very powerful in stopping specific XS-Leaks and other client-side attacks requiring a window reference. This header with a value of `same-origin` will only allow same-origin windows that also have this header value to open and have a reference to the site.
@@ -441,7 +447,7 @@ Without a window reference, attacks like _Frame Counting_ are impossible. Naviga
 
 #### Bypasses
 
-It is important to know that the COOP header only prevents you from becoming an `opener`. If there are no _iframe_ protections, you can still put the page in an `<iframe>`. Then access it via `iframe.contentWindow`.
+It is important to know that the COOP header only prevents you from becoming an `opener`. If there are no _**iframe**_ protections, you can still put the page in an `<iframe>`. Then access it via `iframe.contentWindow`.
 
 {% code title="https://r.jtw.sh" overflow="wrap" %}
 ```html
@@ -457,9 +463,9 @@ It is important to know that the COOP header only prevents you from becoming an 
 
 Some XS-Leaks are simply not prevented by this header. Like [#connection-pool](xs-leaks.md#connection-pool "mention") which uses a shared browser property and doesn't require references. To perform repeated page loads like during XS-Search, however, you will need to create a new window for every location you wish to load, since the tab cannot be re-used. This requires the [Pop-up permission](https://support.google.com/chrome/answer/95472) to do without excessive user interaction.
 
-Another easy "bypass" is simply finding another page which hosts the same vulnerable code you wish to exploit, but doesn't have this header. Because it can cause some strange issues in certain browser features there are cases where it is only applied selectively.
+Another easy "bypass" is simply finding another page which hosts the same vulnerable code you wish to exploit, but **doesn't have this header**. Because it can cause some strange issues in certain browser features there are cases where it is only applied selectively.
 
-Lastly, a real interesting bypass, is the fact that this only accounts for `opener` and not all window references. You may not be able to open the target, but if the target opens you in an iframe, `parent` or `top` still works as a reference to the target even with `Cross-Origin-Opener-Policy: same-origin`.
+Lastly, a real interesting bypass, is the fact that this only accounts for `opener` and not all window references. You may not be able to open the target, but if the **target opens you** in an iframe, `parent` or `top` still works as a reference to the target even with `Cross-Origin-Opener-Policy: same-origin`.
 
 {% code title="https://example.com" %}
 ```html
@@ -473,5 +479,38 @@ Cross-Origin-Opener-Policy: same-origin
 ```javascript
 // parent = Window {0: Window, window: Window, self: Window, location: Location, closed: false, frames: Window, …}
 parent.postMessage("exploit", "*");
+```
+{% endcode %}
+
+You can also hijack an existing iframe's `src` by matching its `name=` attribute in the `target=` of an `<a>` tag. Clicking the link will now _navigate the iframe_ instead of the top-level page.
+
+{% code title="Hijack an iframe with href" overflow="wrap" %}
+```html
+<a href="https://attacker.tld" target="safe">click me</a>
+<iframe src="https://safe.tld" name="safe"></iframe>
+```
+{% endcode %}
+
+#### same-origin-allow-popups
+
+When the value of COOP is `same-origin-allow-popups` rather than `same-origin`, a small but important extra rule kicks in.
+
+> A document with this directive can open a document in the same BCG using `Window.open()` if it has a COOP value of `unsafe-none`. In this case it does not matter if the opened document is cross-site or same-site.
+
+What this means is that if the target opens you in a popup/new tab, and the connection isn't broken by a `noopener` rule, you are allowed to interact with the window reference via `opener`.
+
+In HTML this is achievable if you can set the `rel="opener"` attribute, or can set the `target` to _a string_ that is not `_blank`. Either of these will keep the opener reference (because modern browsers default to `noopener` in other situations). You can then `opener.postMessage()` or do whatever in your attacker page.
+
+{% code title="❌ NOT working" overflow="wrap" %}
+```html
+<a href="https://attacker.tld" target="_blank">link</a>
+<a href="https://attacker.tld">link</a>
+```
+{% endcode %}
+
+{% code title="✅ Working" overflow="wrap" %}
+```html
+<a href="https://attacker.tld" target="_blank" rel="opener">link</a>
+<a href="https://attacker.tld" target="anything">link</a>
 ```
 {% endcode %}

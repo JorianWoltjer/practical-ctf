@@ -14,7 +14,7 @@ Using techniques similar to [local-file-disclosure.md](local-file-disclosure.md 
 
 Then, depending on the system, you need to decide what file to create or overwrite. Many ways exist to obtain Remote Code Execution but there often isn't one silver bullet that always works, so this requires some experimenting and knowledge of the server's backend.
 
-This page collects some known ways to achieve RCE or other privileged access on the server. When a method does not require completely controlling the full content of the file, it is considered a 'partial'  write because random data may come before or after it. These are **even more powerful**.
+This page collects some known ways to achieve RCE or other privileged access on the server. When a method does not require completely controlling the full content of the file, it is considered a 'partial' write because random data may come before or after it. These are **even more powerful**.
 
 ## Overwriting Code
 
@@ -251,7 +251,7 @@ If you cannot directly write or execute source code, the configuration of an app
 
 ### `.ssh/authorized_keys` (partial)
 
-When SSH is set up on a server, every shell user can have an `.ssh/` directory inside their home directory containing their public and private key, as well as an `authorized_keys` file that contains all the **public keys** allowed to log in as this user, **separated by newlines**.&#x20;
+When SSH is set up on a server, every shell user can have an `.ssh/` directory inside their home directory containing their public and private key, as well as an `authorized_keys` file that contains all the **public keys** allowed to log in as this user, **separated by newlines**.
 
 When you have access to SSH port 22 on a server, this is often a very clean way to execute code as the target user. You can grab your own public key from `~/.ssh/id_rsa.pub` or generate one with `ssh-keygen` if you haven't already, then write its contents to the `/home/$USER/.ssh/authorized_keys` file on the server and log in:
 
@@ -283,7 +283,7 @@ If the image is transformed in some way, metadata comments like these may not su
 
 ### Apache `.htaccess`
 
-When uploading files, rules are often set on the upload directory to prevent `.php` files from executing, or these extensions are simply blocked by a filter. In such cases, a file named `.htaccess` could configure an Apache server to change the behavior of a directory.&#x20;
+When uploading files, rules are often set on the upload directory to prevent `.php` files from executing, or these extensions are simply blocked by a filter. In such cases, a file named `.htaccess` could configure an Apache server to change the behavior of a directory.
 
 The main idea is to add another file extension that you _are_ allowed to upload to be able to execute PHP code, and you can even specify an encoding like UTF-7 to bypass filters. See the following writeup for an example of exploiting this from start to finish:
 
@@ -332,7 +332,7 @@ When written to the server, it may take some time before the payload is executed
 
 ### Environment and Settings
 
-Overwriting the settings of an application can have a significant effect on security. As the above showed, there are often many sensitive options and you just have to find them in the documentation or with some educated guessing.&#x20;
+Overwriting the settings of an application can have a significant effect on security. As the above showed, there are often many sensitive options and you just have to find them in the documentation or with some educated guessing.
 
 One example is the `.env` file which often replaces environment variables for an application. If a [flask.md](../frameworks/flask.md "mention") webserver uses this file to get its `SECRET_KEY` variable, for example, you will be able to forge any session as explained in [#forging-session](../frameworks/flask.md#forging-session "mention") with your known key.
 
@@ -340,7 +340,7 @@ Some formats like [yaml.md](../../languages/yaml.md "mention") may even be so co
 
 ### Database/storage files
 
-Some databases like [SQLite](https://www.sqlite.org/) store all their data in local files. While this makes it simple, it also allows you to overwrite these files with any data of your choice. Suddenly, you control every bit of data, expanding the attack surface greatly as developers might not expect some generated data to be user-controlled.&#x20;
+Some databases like [SQLite](https://www.sqlite.org/) store all their data in local files. While this makes it simple, it also allows you to overwrite these files with any data of your choice. Suddenly, you control every bit of data, expanding the attack surface greatly as developers might not expect some generated data to be user-controlled.
 
 One common example is through [#deserialization](arbitrary-file-write.md#deserialization "mention") exploits like session data. Other applications might also store custom bits of data that are included in shell commands. After locally creating the same database structure with your injected data, write the file to the location. Often a reload is not required as databases change all the time, so it should instantly have an effect.
 
@@ -387,9 +387,9 @@ If the `--disable-component-update` flag is not set (often set by headless brows
 
 ## Shell Scripts
 
-Shell scripts inherently execute shell commands, often being the end goal of exploiting an arbitrary file write vulnerability. Therefore, they should be large targets and are often easy to exploit.&#x20;
+Shell scripts inherently execute shell commands, often being the end goal of exploiting an arbitrary file write vulnerability. Therefore, they should be large targets and are often easy to exploit.
 
-Some scripts execute on a schedule to automatically exploit, others are triggered by some action on the application or server, and you could even backdoor profile scripts that run when an admin interactively logs in.&#x20;
+Some scripts execute on a schedule to automatically exploit, others are triggered by some action on the application or server, and you could even backdoor profile scripts that run when an admin interactively logs in.
 
 ### Cron Jobs (partial)
 
@@ -438,7 +438,7 @@ Often the above files execute `~/.bashrc` as well to make sure login shells work
 
 <table><thead><tr><th width="330.3333333333333">Command</th><th width="191">Execute ~/.bashrc?</th><th>Execute ~/.bash_profile?</th></tr></thead><tbody><tr><td><code>bash -c [command]</code></td><td><mark style="color:red;"><strong>NO</strong></mark></td><td><mark style="color:red;"><strong>NO</strong></mark></td></tr><tr><td><code>bash [command]</code></td><td><mark style="color:red;"><strong>NO</strong></mark></td><td><mark style="color:red;"><strong>NO</strong></mark></td></tr><tr><td><code>echo [command] | bash</code></td><td><mark style="color:red;"><strong>NO</strong></mark></td><td><mark style="color:red;"><strong>NO</strong></mark></td></tr><tr><td><code>[command]</code></td><td><mark style="color:red;"><strong>NO</strong></mark></td><td><mark style="color:red;"><strong>NO</strong></mark></td></tr><tr><td><code>ssh ... [command]</code></td><td><mark style="color:green;"><strong>YES</strong></mark></td><td><mark style="color:green;"><strong>YES</strong></mark></td></tr><tr><td><code>login</code>, <code>bash -l</code></td><td><mark style="color:red;"><strong>NO</strong></mark></td><td><mark style="color:green;"><strong>YES</strong></mark></td></tr><tr><td><code>bash</code></td><td><mark style="color:green;"><strong>YES</strong></mark></td><td><mark style="color:red;"><strong>NO</strong></mark></td></tr></tbody></table>
 
-See [this article](https://www.baeldung.com/linux/bashrc-vs-bash-profile-vs-profile) to get a full understanding, as well as the [source code](https://github.com/bminor/bash/blob/ec8113b9861375e4e17b3307372569d429dec814/shell.c#L1123-L1260).&#x20;
+See [this article](https://www.baeldung.com/linux/bashrc-vs-bash-profile-vs-profile) to get a full understanding, as well as the [source code](https://github.com/bminor/bash/blob/ec8113b9861375e4e17b3307372569d429dec814/shell.c#L1123-L1260).
 
 As this only requires writing a bash script at the location, it may include any other garbage data before/after your payload if only it is separated by newlines. Bash will ignore syntax errors and keep executing commands until it exits or the end of the file is reached:
 
@@ -501,7 +501,7 @@ PoC of NodeJS RCE using ropchain in libuv
 
 Many programming languages have ways of serializing and deserializing complex classes into bytes and back. This can sometimes be dangerous when arbitrary classes can be instantiated, called 'Insecure Deserialization'. The level of complexity varies a lot depending on the programming language and library used. Python[#pickle-deserialization](../../languages/python.md#pickle-deserialization "mention") is very easy, for example, while PHP or Java often require gadgets in well-known libraries.
 
-Common places to find such data are session files, as these often map a session ID to an object with all properties of a user. If you can overwrite these you may be able to invoke an Insecure Deserialization the next time you use that session ID and the application tries to load its data.&#x20;
+Common places to find such data are session files, as these often map a session ID to an object with all properties of a user. If you can overwrite these you may be able to invoke an Insecure Deserialization the next time you use that session ID and the application tries to load its data.
 
 In PHP, these are stored by default in the `/var/lib/php/sessions/` directory with names like `sess_[PHPSESSID]` where your `PHPSESSID` cookie is inserted into the path. That means you can write a file like `/var/lib/php/sessions/sess_exploit` with a malicious serialized payload, and when you visit the page with a `PHPSESSID=exploit` cookie you will trigger the deserialization payload when `session_start();` is called.
 
@@ -623,5 +623,15 @@ If successful, you can expect terminal output like this:
 ```
 
 {% hint style="info" %}
-**Note**: This might not word directly, because of Firewalls often denying outbound SMB connections. You can try to simulate it being on the same local Wi-Fi network which could still be a valid attack vector.
+**Note**: This might not work directly, because of Firewalls often denying outbound SMB connections. You can try to simulate it being on the same local Wi-Fi network which could still be a valid attack vector.
 {% endhint %}
+
+### Automatic Mounting (+ Linux/Mac)
+
+Instead of leaking the username, another technique where we can get a file at a known location on the target machine is to abuse automatic mounting protocols such as SMB or FTP. These create locations on the filesystem where temporary files are stored, allowing an attacker to use them in their exploit without knowledge of the username.
+
+Read the following writeups showcasing a few different ways for each OS:
+
+* [https://bugcrowd.com/disclosures/f7ce8504-0152-483b-bbf3-fb9b759f9f89/critical-local-file-read-in-electron-desktop-app](https://bugcrowd.com/disclosures/f7ce8504-0152-483b-bbf3-fb9b759f9f89/critical-local-file-read-in-electron-desktop-app)
+* [https://positive.security/blog/url-open-rce](https://positive.security/blog/url-open-rce)
+* [https://github.com/Metnew/write-ups/tree/main/rce-github-desktop-2.9.3](https://github.com/Metnew/write-ups/tree/main/rce-github-desktop-2.9.3)
