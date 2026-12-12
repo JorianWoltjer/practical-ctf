@@ -22,6 +22,8 @@ Username lookup site that requests over 500 sites in a few seconds
 
 The above web tool also shows some Google search results, as a bonus. These can be useful in finding more details about a username, and what it is associated with.&#x20;
 
+[UserSearch](https://usersearch.com/) is another browser-based option for username research. It also brings email and phone research and premium OSINT data from multiple providers into one platform. Some username checks work without an account; full platform access requires an account and premium data is paid. Treat matching usernames as leads to corroborate rather than proof of a shared identity.
+
 ## Certificate Transparency
 
 Certificate Transparency (CT) can be a useful tool as it provides a publicly accessible log of all issued SSL certificates for websites, including information about the **domain names** associated with the certificate. Some databases collect these logs and make them able to be queried, like Censys:
